@@ -32,6 +32,7 @@
   border-radius: 12px;
   border: 1.5px solid var(--border);
   background: var(--card);
+  color: var(--ink);
   font-size: 1.08rem;
   cursor: pointer;
   transition: border-color 0.15s, background 0.15s;
@@ -265,4 +266,3 @@
 .transition-en { font-size: 1.1rem; font-style: italic; margin: 0 0 8px; }
 .transition-en.hidden, .transition-zh.hidden { display: none; }
 .transition-zh { color: var(--muted); font-size: 0.95rem; margin: 0 0 22px; }
-

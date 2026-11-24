@@ -32,9 +32,9 @@
 | `assets/home.js` | 72 | assets/home.js — JoshLabs 门户首页双语切换、平台按钮优选与滚动显隐逻辑 |
 | `assets/site-shell-bar.js` | 425 | 静态模块 |
 | `assets/styles.css` | 10 | assets/styles.css — JoshLabs 全站样式薄入口（色彩总表令牌 + 分层模块） |
-| `assets/theme-palette.mjs` | 288 | 00JoshLabs 全站唯一系统配色总表（Single Source of Truth） · `LIGHT_THEME_TOKENS`(L9) `DARK_THEME_TOKENS`(L184) `renderTokensCss()`(L263) |
+| `assets/theme-palette.mjs` | 294 | 00JoshLabs 全站唯一系统配色总表（Single Source of Truth） · `LIGHT_THEME_TOKENS`(L9) `DARK_THEME_TOKENS`(L184) `renderTokensCss()`(L263) |
 | `assets/tj.js` | 444 | JoshLabs unified analytics dashboard · /tj (admin only) |
-| `assets/tokens.css` | 318 | AUTO-GENERATED FROM assets/theme-palette.mjs — DO NOT EDIT DIRECTLY (`npm ru |
+| `assets/tokens.css` | 324 | AUTO-GENERATED FROM assets/theme-palette.mjs — DO NOT EDIT DIRECTLY (`npm ru |
 | `cabinet-x/index.html` | 199 | HTML 页面：Cabinet X — AI Kitchen Design · JoshLabs |
 | `cabinet-x/privacy/index.html` | 199 | HTML 页面：Cabinet X Privacy Policy · JoshLabs |
 | `cabinet-x/terms/index.html` | 284 | HTML 页面：Cabinet X Terms of Service · JoshLabs |
@@ -88,9 +88,9 @@
 | `tj.html` | 212 | HTML 页面：使用分析 · JoshLabs |
 | `unlearn-english/a-decade-apart/auth.js` | 153 | 账号登录 + 云端存档同步。复用 JoshLabs 共享 Supabase 项目 |
 | `unlearn-english/a-decade-apart/content/chapter-index.js` | 100 | 章节索引：每章第一个场景的全局 sceneIndex，用来判断"要不要在这里插一张章节卡"。 |
-| `unlearn-english/a-decade-apart/css/01-base-header.css` | 329 | 01-base-header.css — 十年之约色彩令牌映射（源自 assets/tokens.css）、顶栏、连续打卡与词典浮层 |
+| `unlearn-english/a-decade-apart/css/01-base-header.css` | 337 | 01-base-header.css — 十年之约色彩令牌映射（源自 assets/tokens.css）、顶栏、连续打卡与词典浮层 |
 | `unlearn-english/a-decade-apart/css/02-scene-gameplay.css` | 269 | 02-scene-gameplay.css — 场景选项、心数、XP 飘字、每日目标与排行榜 |
-| `unlearn-english/a-decade-apart/css/03-overlays-dialogue.css` | 352 | 03-overlays-dialogue.css — 章节转场、闪回拼词、角色/成就弹层与对话总览页 |
+| `unlearn-english/a-decade-apart/css/03-overlays-dialogue.css` | 357 | 03-overlays-dialogue.css — 章节转场、闪回拼词、角色/成就弹层与对话总览页 |
 | `unlearn-english/a-decade-apart/dialogue.html` | 103 | HTML 页面：全部对话 · A Decade Apart |
 | `unlearn-english/a-decade-apart/dialogue.js` | 407 | 对话总览页：把所有场景的台词（NPC 台词 + 玩家的正确回答）按剧情顺序摊平列出来， · `buildLines()`(L13) `freshGameState()`(L64) `loadGameState()`(L78) `saveGameState()`(L92) `queueWordForReview()`(L97) `applyZhVisibility()`(L116) `escapeHtml()`(L135) `wrapWordsHTML()`(L141) |
 | `unlearn-english/a-decade-apart/index.html` | 310 | HTML 页面：十年之约 · 别学英语 |

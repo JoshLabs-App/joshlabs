@@ -1,6 +1,6 @@
 /* AUTO-GENERATED FROM assets/theme-palette.mjs — DO NOT EDIT DIRECTLY (`npm run sync:theme`) */
 :where(:root) {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #f7f6f3;
   --surface: #ffffff;
   --fg: #121110;
@@ -166,8 +166,13 @@
   --jl-ue-level-b2: #a8477a;
 }
 
+:where(:root[data-theme="light"]) {
+  color-scheme: light;
+}
+
 @media (prefers-color-scheme: dark) {
   :where(:root:not([data-theme="light"])) {
+    color-scheme: dark;
     --bg: #171512;
     --surface: #211f1c;
     --fg: #f5f3ef;
@@ -243,6 +248,7 @@
 }
 
 :where(:root[data-theme="dark"]) {
+  color-scheme: dark;
   --bg: #171512;
   --surface: #211f1c;
   --fg: #f5f3ef;
