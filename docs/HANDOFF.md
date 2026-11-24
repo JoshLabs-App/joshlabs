@@ -5,14 +5,14 @@
 
 ## 当前状态
 
-已完成 `00JoshLabs` 全仓工程治理看齐与 >800 行巨石文件无损拆解（本地干净提交，未推送线上部署）：
+已完成 `00JoshLabs` 全仓工程治理看齐、>800 行巨石文件无损拆解及阶段 3 反方审查独立实机验收 `PASS`（本地干净提交至 `HEAD`，未推送线上部署）：
 
 1. **在途业务改动保护**：完整保留首页 `AI 内参实验室 / AI Insider Lab` 全链路入口与 `assets/icons/ai-insider-lab.png`。
 2. **外置缓存与自动代码地图门禁**：
    - 建立 `/Users/joshua/Desktop/APP/TEMP/00JoshLabs-TEMP` 外置缓存目录，`tmp` 与 `.cache` 软链指向外置区；`npm run clean:temp` 自动安全清扫过期项。
    - `scripts/gen-code-map.mjs` 自动扫描生成 `docs/CODE_MAP.md`（`npm run map` / `npm run map:check`），接入 `.git/hooks/pre-commit`（`npm install` 自动安装）与 `.github/workflows/ci.yml`。
-3. **单一系统色彩总表 + 零野生色值门禁**：
-   - `assets/theme-palette.mjs` 成对维护浅色（163 项）与深色（71 项）令牌，`npm run sync:theme` 生成零特异性 `:where(...)` `assets/tokens.css`。
+3. **单一系统色彩总表 + 零野生色值门禁 + 暗色 OS `color-scheme` 防护**：
+   - `assets/theme-palette.mjs` 成对维护浅色（163 项）与深色（71 项）令牌，`npm run sync:theme` 生成零特异性 `:where(...)` `assets/tokens.css`，并为 `[data-theme="light"]` / `[data-theme="dark"]` 显式对齐 `color-scheme: light` / `dark`，杜绝暗色系统下浅色页 `<button>` 继承浏览器白字导致白底白字（WCAG 对比度实测 `15.26:1`）。
    - `scripts/check-hardcoded-colors.mjs` 对全部新建/拆分模块实行野生色值 `0` 容忍；历史未动子页由 `scripts/legacy-color-budgets.json` 冻结水位线约束（只减不增）。
 4. **全端底栏三大标配（全站 33 个 HTML 页面全覆盖）**：
    - `assets/site-shell-bar.js` + `assets/css/05-shell-bar.css` + `web-version.json`：常驻轻量版本号戳（`v2026.11.24`）+ 后台静默探活、`Alt+Shift+C` 准星源码定位探针（管理员态醒目；访客态 `data-jl-probe-tier="muted"` 低饱和常驻可见，绝不隐藏）、桌面端一键切换 `390×844` 1:1 手机预览模型（`Esc` 0ms 切回并还原滚动位置）。
@@ -37,13 +37,13 @@ npm run clean:temp   # 安全清理外置缓存过期项
 
 ## 下一步
 
-1. 待反方审查官独立核验通过后，由负责人拍板是否执行线上部署。
+1. 阶段 3 独立反方审查已全部 `PASS`，待负责人拍板需要上线时再运行 `node scripts/publish.mjs`。
 2. 后续迭代历史子页（如 `english/audio/*.html`、`tj.html`）时，顺手将其硬编码色值收编至 `assets/theme-palette.mjs` 并运行 `node scripts/check-hardcoded-colors.mjs --update-budgets` 收紧冻结水位线。
 
 ## 别踩的坑
 
 - **严禁直接手改 `assets/tokens.css` 或 `docs/CODE_MAP.md`**：必须改 `assets/theme-palette.mjs` 后跑 `npm run sync:theme`，以及源码变动后跑 `npm run map`。
-- **`tokens.css` 必须保持 `:where(:root)` 零特异性**：否则系统暗色模式下 `:root:not([data-theme="light"])` 会覆盖 `English +1` 和 `十年之约` 各自的 `:root` 语义色映射。
+- **`tokens.css` 必须保持 `:where(:root)` 零特异性且对齐 `color-scheme`**：否则系统暗色模式下会覆盖子应用语义色或导致原生 `<button>` 继承白字。
 - **访客态定位键严禁隐藏**：`#jl-code-probe-btn[data-jl-probe-tier="muted"]` 必须保持低饱和常驻可见，禁止写 `display: none` 或 `hidden`。
 
 更新于 2026-11-24
