@@ -1,0 +1,210 @@
+/* 03b-responsive-modal.css — 移动端抽屉适配与安装引导弹窗 */
+/* mobile */
+.sidebar-toggle { display: none; }
+.scrim { display: none; position: fixed; inset: 0; background: var(--jl-en-scrim); z-index: 19; }
+.scrim.show { display: block; }
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(82vw, 320px);
+    z-index: 20;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: var(--shadow-lg);
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: fixed;
+    top: calc(14px + env(safe-area-inset-top));
+    left: calc(14px + env(safe-area-inset-left));
+    z-index: 21;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 9px 14px;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+  }
+  .main-inner {
+    padding: 78px 20px calc(80px + env(safe-area-inset-bottom));
+    padding-left: calc(20px + env(safe-area-inset-left));
+    padding-right: calc(20px + env(safe-area-inset-right));
+  }
+  .continue-card { padding: 18px 20px; }
+  .home-hero { gap: 18px; margin-bottom: 28px; }
+  .lesson-header { gap: 12px; }
+  .nav-footer { flex-wrap: wrap; }
+  .nav-footer button { max-width: 100%; flex: 1 1 45%; padding: 13px 18px; }
+
+  /* bigger touch targets */
+  .nav-home-btn { padding: 12px 10px; font-size: 0.88rem; }
+  .module-head { padding: 12px 10px; font-size: 0.85rem; }
+  .lesson-btn { padding: 11px 10px; min-height: 44px; font-size: 0.86rem; }
+  .theme-toggle { width: 36px; height: 36px; }
+  .mark-done-btn { padding: 11px 20px; min-height: 44px; }
+  .cc-btn { padding: 13px 24px; min-height: 44px; }
+  .progress-head { padding: 15px 18px; min-height: 48px; }
+  .progress-row { padding: 12px 10px; }
+}
+
+@media (max-width: 380px) {
+  .lesson-header h2 { font-size: 1.5rem; }
+  .audio-box { padding: 12px 14px; gap: 10px; }
+  .audio-box audio { min-width: 0; width: 100%; }
+  .mark-done-btn { padding: 8px 14px; font-size: 0.78rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar, .module-group .chev, .progress-fill, .ring-fill, .module-card, .mark-done-btn, .continue-card .cc-btn {
+    transition: none !important;
+  }
+}
+
+/* ---------- Install guide ---------- */
+.install-btn {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.install-btn:hover { background: var(--surface-2); }
+.install-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.install-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: var(--jl-en-modal-scrim);
+  z-index: 40;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+.install-overlay.show { display: flex; }
+.install-modal {
+  background: var(--surface);
+  width: 100%;
+  max-width: 480px;
+  border-radius: 20px 20px 0 0;
+  padding: 24px 24px calc(28px + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow-lg);
+  max-height: 82vh;
+  overflow-y: auto;
+}
+@media (min-width: 620px) {
+  .install-overlay { align-items: center; }
+  .install-modal { border-radius: 20px; max-height: 80vh; }
+}
+.install-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.install-head h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  margin: 0;
+}
+.install-close {
+  background: var(--surface-3);
+  border: none;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.install-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.install-sub { color: var(--ink-soft); font-size: 0.88rem; margin: 0 0 22px; }
+.install-steps { list-style: none; margin: 0 0 18px; padding: 0; counter-reset: step; }
+.install-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.install-steps li:first-child { border-top: none; }
+.install-num {
+  counter-increment: step;
+  flex-shrink: 0;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+}
+.install-num::before { content: counter(step); }
+.install-step-text { font-size: 0.92rem; padding-top: 2px; }
+.install-step-text b { font-weight: 600; }
+.install-icon-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px; height: 22px;
+  border-radius: 5px;
+  background: var(--surface-3);
+  font-size: 0.82rem;
+  vertical-align: -5px;
+  margin: 0 2px;
+}
+.install-platform-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.install-tab {
+  flex: 1;
+  background: var(--surface-3);
+  border: 1.5px solid transparent;
+  border-radius: 100px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.install-tab.active { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
+.install-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.install-benefit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--good-soft);
+  border: 1px solid var(--good-line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  color: var(--good);
+}
+.install-dont-remind {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+.install-dont-remind input { accent-color: var(--accent); }

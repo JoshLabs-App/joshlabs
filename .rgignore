@@ -1,0 +1,12 @@
+# Shield heavy static dictionaries, audio manifests & binary installers from blind search
+unlearn-english/a-decade-apart/content/dictionary.js
+unlearn-english/a-decade-apart/content/audio-manifest.js
+unlearn-english/a-decade-apart/content/word-audio-manifest.js
+unlearn-english/a-decade-apart/content/chapter*.js
+english/data/lessons-data.js
+photo-porter/download/
+joshbox/*.dmg
+joshbox/*.exe
+joshbox/*.tar.gz
+joshbox/*.zip
+data/seo/rank-history.json

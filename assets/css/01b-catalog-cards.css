@@ -1,0 +1,354 @@
+/* 01b-catalog-cards.css — 目录卡片、状态徽章与页脚基础 */
+.catalog {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 4rem;
+}
+
+.app-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.5rem 1.65rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.app-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--accent, var(--fg));
+}
+
+.app-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.app-card[data-app="joshmoney"] {
+  --accent: var(--joshmoney);
+}
+
+.app-card[data-app="cabinet-x"] {
+  --accent: var(--cabinet);
+}
+
+.app-card__visual {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+}
+
+.app-card__icon {
+  width: 4.75rem;
+  height: 4.75rem;
+  border-radius: 1.15rem;
+  object-fit: cover;
+  box-shadow: var(--icon-card-shadow);
+}
+
+.app-card__index {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.app-card__main {
+  min-width: 0;
+}
+
+.app-card__topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.55rem;
+}
+
+.app-card__category {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.65rem;
+  padding: 0 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.status::before {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status--live {
+  color: var(--live);
+  background: var(--status-live-bg);
+}
+
+.status--review {
+  color: var(--review);
+  background: var(--status-review-bg);
+}
+
+.status--soon {
+  color: var(--soon);
+  background: var(--status-soon-bg);
+}
+
+.app-card h3 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.app-card__title {
+  color: inherit;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.app-card__title:hover {
+  color: var(--accent, var(--fg));
+}
+
+.app-card__copy {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.85rem 0 0;
+}
+
+.app-card__copy p {
+  margin: 0;
+  max-width: 42rem;
+  font-size: 0.95rem;
+  color: var(--fg-soft);
+}
+
+.app-card__copy p.is-en {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.app-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-card__facts li {
+  padding: 0.32rem 0.62rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--preview-bar-bg);
+  font-size: 0.74rem;
+  font-weight: 550;
+  color: var(--fg-soft);
+}
+
+.install-hint {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px dashed var(--soon-banner-border);
+  border-radius: var(--radius-md);
+  background: var(--soon-banner-bg);
+}
+
+.install-hint__title {
+  margin: 0 0 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--fg-soft);
+}
+
+.install-hint__steps {
+  display: none;
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.install-hint__steps.is-visible {
+  display: block;
+}
+
+.install-hint__steps--ios {
+  list-style: decimal;
+}
+
+.install-hint__steps li {
+  margin: 0.2rem 0;
+}
+
+.app-card__actions {
+  display: grid;
+  gap: 0.55rem;
+  justify-items: end;
+  align-content: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 9.5rem;
+  min-height: 2.65rem;
+  padding: 0 1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: scale(0.96);
+  transition-duration: 100ms;
+}
+
+.btn svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  opacity: 0.72;
+}
+
+.btn--solid {
+  color: var(--on-solid);
+  background: var(--accent, var(--ink));
+}
+
+.btn--outline {
+  color: var(--fg);
+  border-color: var(--line-strong);
+  background: var(--surface);
+}
+
+.btn--outline:hover {
+  border-color: var(--outline-hover);
+}
+
+.btn--disabled {
+  min-width: 9.5rem;
+  min-height: 2.65rem;
+  padding: 0 1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  background: var(--card-fill);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 550;
+  text-align: center;
+}
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.25rem 0 4.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.principle {
+  padding: 1.25rem 0.25rem 0;
+}
+
+.principle h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.95rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.principle p {
+  margin: 0;
+  max-width: 18rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.35rem 0 2.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.site-footer a {
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--fg-soft);
+}
+
+@media (max-width: 960px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    max-width: none;
+  }
+
+  .app-card {
+    grid-template-columns: auto 1fr;
+  }
+
+  .app-card__actions {
+    grid-column: 1 / -1;
+    justify-items: start;
+  }
+
+  .principles {
+    grid-template-columns: 1fr;
+  }
+}
+

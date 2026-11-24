@@ -1,10 +1,31 @@
 .DS_Store
 .cursor/
+.agents/
+.no-clean
 *.log
 .venv-porkbun/
-scripts/*
-# local credentials (never commit)
-.secrets/
 
-# SEO rank watch scripts are tracked (nothing secret inside)
+# 临时文件统一外置到 /Users/joshua/Desktop/APP/TEMP/00JoshLabs-TEMP/（通过符号链接挂回项目）
+node_modules
+.cache
+tmp
+.worktrees
+*.tmp
+tmp-*
+
+# local credentials & local deploy scripts (never commit)
+.secrets/
+scripts/*
+
+# Tracked SEO & engineering governance scripts (zero secrets inside)
 !scripts/seo/
+!scripts/gen-code-map.mjs
+!scripts/check-hardcoded-colors.mjs
+!scripts/legacy-color-budgets.json
+!scripts/check-file-sizes.mjs
+!scripts/legacy-file-budgets.json
+!scripts/sync-theme-tokens.mjs
+!scripts/clean-temp.mjs
+!scripts/install-git-hooks.mjs
+!scripts/pre-commit-fast.mjs
+!scripts/smoke-test.mjs

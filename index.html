@@ -6,12 +6,12 @@
     <title>JoshLabs — JoshBox 一站式工具箱与实用软件工作室</title>
     <meta
       name="description"
-      content="JoshLabs 独立软件工作室：主推极轻原生一站式启动器 JoshBox（macOS 与 Windows），内置本机资源负载、PhotoPorter、JoshMoney、Cabinet X、截图译、榴莲英语、别学英语、Selah.my、好师傅等全系工具，同时保留每款软件的独立子站与单独下载。"
+      content="JoshLabs 独立软件工作室：主推极轻原生一站式启动器 JoshBox（macOS 与 Windows），内置本机资源负载、AI 内参实验室、PhotoPorter、JoshMoney、Cabinet X、截图译、榴莲英语、别学英语、Selah.my、好师傅等全系工具与知识库，同时保留每款产品的独立子站与直达入口。"
     />
     <meta property="og:title" content="JoshLabs — JoshBox Launcher &amp; Practical Apps" />
     <meta
       property="og:description"
-      content="Install JoshBox, our ultra-light native launcher for macOS &amp; Windows, to access all JoshLabs tools in one place — or explore standalone subsites for PhotoPorter, JOSH System Load, JoshMoney, Cabinet X, Durian English, and more."
+      content="Install JoshBox, our ultra-light native launcher for macOS &amp; Windows, to access all JoshLabs tools in one place — or explore standalone subsites for AI Insider Lab, PhotoPorter, JOSH System Load, JoshMoney, Cabinet X, Durian English, and more."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://joshlabs.app/assets/icons/joshlabs.png" />
@@ -21,230 +21,9 @@
     <link rel="icon" href="/assets/icons/joshlabs.png" type="image/png" sizes="512x512" />
     <link rel="apple-touch-icon" href="/assets/icons/joshlabs.png" sizes="512x512" />
     <link rel="stylesheet" href="assets/styles.css" />
-    <style>
-      .jb-flagship {
-        margin: 0 auto 3rem;
-      }
-      .jb-flagship__card {
-        position: relative;
-        overflow: hidden;
-        padding: 2rem 2.15rem 1.75rem;
-        border-radius: 22px;
-        border: 1px solid rgba(56, 189, 248, 0.32);
-        background:
-          radial-gradient(circle at 92% 12%, rgba(56, 189, 248, 0.18), transparent 42%),
-          radial-gradient(circle at 10% 100%, rgba(99, 102, 241, 0.16), transparent 46%),
-          linear-gradient(140deg, #151821 0%, #0f131b 100%);
-        color: #f8fafc;
-        box-shadow: 0 24px 56px rgba(0, 0, 0, 0.22);
-      }
-      .jb-flagship__top {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 2rem;
-      }
-      .jb-flagship__identity {
-        display: flex;
-        align-items: flex-start;
-        gap: 1.35rem;
-        min-width: 0;
-        max-width: 44rem;
-      }
-      .jb-flagship__icon {
-        width: 80px;
-        height: 80px;
-        border-radius: 20px;
-        flex-shrink: 0;
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
-      }
-      .jb-flagship__eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        margin: 0 0 0.45rem;
-        padding: 0.24rem 0.68rem;
-        border-radius: 999px;
-        background: rgba(45, 212, 191, 0.14);
-        border: 1px solid rgba(45, 212, 191, 0.3);
-        font-size: 0.74rem;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        color: #5eead4;
-      }
-      .jb-flagship__title-row {
-        display: flex;
-        align-items: baseline;
-        flex-wrap: wrap;
-        gap: 0.65rem;
-      }
-      .jb-flagship__title {
-        margin: 0;
-        font-size: clamp(1.65rem, 2.8vw, 2.15rem);
-        font-weight: 750;
-        letter-spacing: -0.02em;
-        color: #ffffff;
-      }
-      .jb-flagship__ver {
-        font-size: 0.82rem;
-        color: rgba(226, 232, 240, 0.68);
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      }
-      .jb-flagship__headline {
-        margin: 0.45rem 0 0;
-        font-size: 1.06rem;
-        font-weight: 600;
-        color: #f1f5f9;
-        line-height: 1.45;
-      }
-      .jb-flagship__desc {
-        margin: 0.45rem 0 0;
-        font-size: 0.9rem;
-        color: rgba(226, 232, 240, 0.78);
-        line-height: 1.62;
-      }
-      .jb-flagship__cta {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.75rem;
-        margin-top: 1.4rem;
-      }
-      .jb-dl-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.55rem;
-        padding: 0.78rem 1.25rem;
-        border-radius: 12px;
-        font-weight: 600;
-        font-size: 0.92rem;
-        text-decoration: none;
-        white-space: nowrap;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        background: rgba(255, 255, 255, 0.07);
-        color: #f8fafc;
-        transition: transform 0.15s ease, filter 0.15s ease, background 0.15s ease;
-      }
-      .jb-dl-btn:hover {
-        transform: translateY(-1px);
-        background: rgba(255, 255, 255, 0.13);
-      }
-      .jb-dl-btn.is-primary {
-        background: linear-gradient(135deg, #38bdf8, #6366f1);
-        border-color: transparent;
-        color: #ffffff;
-        box-shadow: 0 10px 24px rgba(56, 189, 248, 0.25);
-      }
-      .jb-dl-btn.is-primary:hover {
-        filter: brightness(1.08);
-      }
-      .jb-dl-link {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.74rem 1.05rem;
-        border-radius: 12px;
-        color: rgba(226, 232, 240, 0.88);
-        font-size: 0.88rem;
-        font-weight: 500;
-        text-decoration: none;
-      }
-      .jb-dl-link:hover {
-        color: #ffffff;
-        background: rgba(255, 255, 255, 0.06);
-      }
-      .jb-flagship__suite {
-        margin-top: 1.45rem;
-        padding-top: 1.15rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.5rem;
-      }
-      .jb-suite__label {
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: rgba(148, 163, 184, 0.95);
-        margin-right: 0.25rem;
-      }
-      .jb-suite__chip {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.24rem 0.62rem;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.065);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        font-size: 0.77rem;
-        color: rgba(241, 245, 249, 0.88);
-        text-decoration: none;
-        transition: background 0.15s ease, border-color 0.15s ease;
-      }
-      .jb-suite__chip:hover {
-        background: rgba(56, 189, 248, 0.16);
-        border-color: rgba(56, 189, 248, 0.4);
-        color: #ffffff;
-      }
-      .standalone-head {
-        margin: 0 auto 1.35rem;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 0.5rem 1.5rem;
-      }
-      .standalone-head__title {
-        margin: 0;
-        font-size: 1.15rem;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-      }
-      .standalone-head__sub {
-        margin: 0;
-        font-size: 0.86rem;
-        color: var(--muted);
-      }
-      .note__top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.6rem;
-        flex-wrap: wrap;
-      }
-      .note__jb-badge {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.16rem 0.52rem;
-        border-radius: 999px;
-        font-size: 0.7rem;
-        font-weight: 600;
-        background: var(--glass-fill);
-        border: 1px solid var(--line-strong);
-        color: var(--fg-soft);
-        text-decoration: none;
-        white-space: nowrap;
-      }
-      .note__jb-badge:hover {
-        border-color: var(--outline-hover);
-        color: var(--fg);
-      }
-      @media (max-width: 780px) {
-        .jb-flagship__card {
-          padding: 1.45rem 1.35rem;
-        }
-        .jb-flagship__top,
-        .jb-flagship__identity {
-          flex-direction: column;
-          gap: 1rem;
-        }
-        .jb-flagship__icon {
-          width: 66px;
-          height: 66px;
-        }
-      }
-    </style>
   </head>
   <body>
-    <header class="topbar" id="topbar">
+    <header class="topbar" id="topbar" data-jl-src="index.html">
       <div class="shell topbar__inner">
         <a class="brand" href="/">
           <span class="brand__mark" aria-hidden="true">JL</span>
@@ -275,7 +54,7 @@
         <h1 class="lead__title">Josh<span class="wordmark__labs">Labs</span></h1>
       </section>
 
-      <section class="jb-flagship shell" aria-label="JoshBox All-in-One Launcher">
+      <section class="jb-flagship shell" data-jl-src="index.html <- assets/css/03b-home-flagship.css" aria-label="JoshBox All-in-One Launcher">
         <div class="jb-flagship__card">
           <div class="jb-flagship__top">
             <div class="jb-flagship__identity">
@@ -325,6 +104,7 @@
           <div class="jb-flagship__suite">
             <span class="jb-suite__label" data-en="Built into JoshBox:" data-zh="启动器内置一站直达：">启动器内置一站直达：</span>
             <a class="jb-suite__chip" href="/josh-load/" data-en="JOSH System Load" data-zh="本机资源负载">本机资源负载</a>
+            <a class="jb-suite__chip" href="https://ai.joshlabs.app/" target="_blank" rel="noopener noreferrer" data-en="AI Insider Lab" data-zh="AI 内参实验室">AI 内参实验室</a>
             <a class="jb-suite__chip" href="/photo-porter/" data-en="PhotoPorter Inbox" data-zh="PhotoPorter 收箱">PhotoPorter 收箱</a>
             <a class="jb-suite__chip" href="/joshbox/" data-en="Keep-Awake &amp; Safe Cleaners" data-zh="合盖常运行 · 安全清盘">合盖常运行 · 安全清盘</a>
             <a class="jb-suite__chip" href="/joshbox/" data-en="Cloud Clipboard &amp; App Installer" data-zh="多端云剪贴板 · 装机库">多端云剪贴板 · 装机库</a>
@@ -350,7 +130,7 @@
         </p>
       </div>
 
-      <section class="apps shell" aria-label="Apps by JoshLabs">
+      <section class="apps shell" data-jl-src="index.html <- assets/css/03a-home-launcher.css" aria-label="Apps by JoshLabs">
         <div class="apps__grid">
           <a class="app-tile" data-app="joshbox" data-status="live" href="/joshbox/">
             <span class="app-tile__icon">
@@ -366,6 +146,21 @@
             </span>
             <span class="app-tile__name">JOSH本机资源负载 <span class="app-tile__name-en">JOSH System Load</span></span>
             <span class="app-tile__meta"><span class="app-tile__dot"></span><span data-en="Mac Load &amp; Net Radar" data-zh="本机负载与网络管控">Mac Load &amp; Net Radar</span></span>
+          </a>
+
+          <a
+            class="app-tile"
+            data-app="ai-insider-lab"
+            data-status="live"
+            href="https://ai.joshlabs.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="app-tile__icon">
+              <img src="assets/icons/ai-insider-lab.png" alt="AI 内参实验室 AI Insider Lab" width="120" height="120" />
+            </span>
+            <span class="app-tile__name">AI 内参实验室 <span class="app-tile__name-en">AI Insider Lab</span></span>
+            <span class="app-tile__meta"><span class="app-tile__dot"></span><span data-en="Silicon Valley AI &amp; SOPs" data-zh="硅谷AI内参与SOP库">Silicon Valley AI &amp; SOPs</span></span>
           </a>
 
           <a class="app-tile" data-app="photo-porter" data-status="live" href="/photo-porter/">
@@ -448,7 +243,7 @@
         </div>
       </section>
 
-      <section class="notes shell" aria-label="App details">
+      <section class="notes shell" data-jl-src="index.html <- assets/home.js" aria-label="App details">
         <div class="notes__grid">
           <article class="note">
             <div class="note__top">
@@ -493,6 +288,28 @@
               <a href="/josh-load/download/JOSH-System-Load-1.0.0.dmg" data-en="Standalone DMG" data-zh="单独下载 (.dmg)">Standalone DMG</a>
               ·
               <a href="/josh-load/privacy/">Privacy</a>
+            </p>
+          </article>
+
+          <article class="note">
+            <div class="note__top">
+              <h2 class="note__name">AI 内参实验室 · AI Insider Lab</h2>
+              <a class="note__jb-badge" href="https://ai.joshlabs.app/" target="_blank" rel="noopener noreferrer" data-en="Official Subsite" data-zh="独立子站">独立子站</a>
+            </div>
+            <p class="note__cat" data-en="Silicon Valley AI Ledger &amp; Industrial SOPs · Web" data-zh="一手硅谷商业账本与工业级 SOP 模板库 · Web">Silicon Valley AI Ledger &amp; Industrial SOPs · Web</p>
+            <p
+              class="note__desc"
+              data-en="100% primary-source Silicon Valley AI dispatches, founder interview teardowns, real-world benchmarks, and zero-code one-click copyable CONTEXT.md &amp; SKILL.md workflow templates."
+              data-zh="100% 核验硅谷一手商业账本、原版访谈精拆与同题真机生死实测，提供手机与电脑一键复制的零代码 CONTEXT.md、SKILL.md 工业级工作流模板库。"
+            >
+              100% primary-source Silicon Valley AI dispatches, founder interview teardowns, real-world benchmarks, and zero-code one-click copyable CONTEXT.md &amp; SKILL.md workflow templates.
+            </p>
+            <p class="note__links">
+              <a href="https://ai.joshlabs.app/" target="_blank" rel="noopener noreferrer" data-en="Website" data-zh="进入网站">Website</a>
+              ·
+              <a href="https://ai.joshlabs.app/prompts/" target="_blank" rel="noopener noreferrer" data-en="SOP Templates" data-zh="SOP 模板库">SOP Templates</a>
+              ·
+              <a href="https://ai.joshlabs.app/radar/" target="_blank" rel="noopener noreferrer" data-en="Daily Radar" data-zh="每日一手雷达">Daily Radar</a>
             </p>
           </article>
 
@@ -698,80 +515,12 @@
       </section>
     </main>
 
-    <footer class="shell site-footer">
-      <p><a href="mailto:josh.zeng.ca@gmail.com">josh.zeng.ca@gmail.com</a></p>
+    <footer class="shell site-footer" data-jl-src="index.html">
+      <p><a href="https://ai.joshlabs.app/" target="_blank" rel="noopener noreferrer" data-en="AI Insider Lab" data-zh="AI 内参实验室">AI 内参实验室</a> · <a href="mailto:josh.zeng.ca@gmail.com">josh.zeng.ca@gmail.com</a></p>
       <p>© <span id="year"></span> Joshua Zeng · Josh<span class="wordmark__labs">Labs</span></p>
     </footer>
 
-    <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-
-      const ua = (navigator.userAgent || navigator.platform || "").toLowerCase();
-      if (ua.includes("win")) {
-        const macBtn = document.getElementById("jb-dl-mac");
-        const winBtn = document.getElementById("jb-dl-win");
-        if (macBtn && winBtn) {
-          macBtn.classList.remove("is-primary");
-          winBtn.classList.add("is-primary");
-        }
-      }
-
-      const topbar = document.getElementById("topbar");
-      const toggleTopbar = () => {
-        topbar.classList.toggle("is-scrolled", window.scrollY > 8);
-      };
-      toggleTopbar();
-      window.addEventListener("scroll", toggleTopbar, { passive: true });
-
-      const LANG_KEY = "joshlabs-lang";
-      const btnLabel = document.querySelector("[data-lang-btn]");
-      const applyLang = (lang) => {
-        const zh = lang === "zh";
-        document.documentElement.lang = zh ? "zh-Hans" : "en";
-        document.querySelectorAll("[data-en]").forEach((el) => {
-          const val = zh ? el.getAttribute("data-zh") : el.getAttribute("data-en");
-          if (val !== null) el.innerHTML = val;
-        });
-        if (btnLabel) btnLabel.textContent = zh ? "EN" : "中文";
-        try {
-          localStorage.setItem(LANG_KEY, lang);
-        } catch (e) {}
-      };
-
-      let current = "en";
-      try {
-        const saved = localStorage.getItem(LANG_KEY);
-        if (saved === "zh" || saved === "en") {
-          current = saved;
-        } else if ((navigator.language || "").toLowerCase().startsWith("zh")) {
-          current = "zh";
-        }
-      } catch (e) {}
-      applyLang(current);
-
-      document.getElementById("lang-toggle").addEventListener("click", () => {
-        current = current === "zh" ? "en" : "zh";
-        applyLang(current);
-      });
-
-      const notes = document.querySelectorAll(".note");
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduceMotion || !("IntersectionObserver" in window)) {
-        notes.forEach((note) => note.classList.add("is-visible"));
-      } else {
-        const noteObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                noteObserver.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
-        );
-        notes.forEach((note) => noteObserver.observe(note));
-      }
-    </script>
+    <script src="assets/home.js"></script>
+    <script src="assets/site-shell-bar.js" defer></script>
   </body>
 </html>

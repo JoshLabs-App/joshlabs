@@ -1,0 +1,235 @@
+/* 03a-home-dashboard.css — 课程总览环形进度、九大模块卡与折叠清单 */
+/* ---------- Home dashboard ---------- */
+.home-hero {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+.ring-wrap { position: relative; width: 96px; height: 96px; flex-shrink: 0; }
+.ring-wrap svg { transform: rotate(-90deg); }
+.ring-track { fill: none; stroke: var(--surface-3); stroke-width: 8; }
+.ring-fill { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 0.6s cubic-bezier(.4,0,.2,1); }
+.ring-label {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.ring-label .n { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.3rem; line-height: 1; }
+.ring-label .pct { font-family: "JetBrains Mono", monospace; font-size: 0.62rem; color: var(--ink-faint); margin-top: 2px; }
+
+.home-hero-text .eyebrow2 {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+.home-hero-text h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  margin: 0 0 8px;
+  text-wrap: balance;
+}
+.home-hero-text p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; max-width: 50ch; }
+
+.continue-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: linear-gradient(135deg, var(--accent-soft), var(--surface-2));
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-lg);
+  padding: 22px 26px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+.continue-card .cc-label { font-family: "JetBrains Mono", monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-dim); margin: 0 0 6px; }
+.continue-card h3 { font-family: "Fraunces", Georgia, serif; font-size: 1.3rem; margin: 0; font-weight: 600; }
+.continue-card .cc-btn {
+  flex-shrink: 0;
+  background: var(--accent);
+  color: var(--jl-en-on-accent);
+  border: none;
+  border-radius: 16px;
+  padding: 14px 26px;
+  font-weight: 800;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--accent-dim);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.continue-card .cc-btn:hover { filter: brightness(1.04); }
+.continue-card .cc-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--accent-dim); }
+.continue-card .cc-btn:focus-visible { outline: 2px solid var(--accent-dim); outline-offset: 2px; }
+
+.section-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 16px;
+}
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+  margin-bottom: 8px;
+}
+.module-card {
+  --mod-color: var(--accent);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-bottom: 4px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.08s ease;
+  box-shadow: var(--shadow-sm);
+}
+.module-card:hover { border-color: var(--mod-color); transform: translateY(-2px); }
+.module-card:active { transform: translateY(2px); border-bottom-width: 2px; }
+.module-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.mc-icon {
+  width: 46px; height: 46px;
+  border-radius: 14px;
+  background: var(--mod-color);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  box-shadow: var(--jl-en-btn-inset-lip);
+}
+.mc-range {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+  background: var(--surface-3);
+  padding: 3px 8px;
+  border-radius: 100px;
+  flex-shrink: 0;
+}
+.mc-check {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--good);
+  color: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.module-card h4 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.28rem;
+  margin: 0;
+}
+.mc-progress-track {
+  height: 6px;
+  border-radius: 100px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.mc-progress-fill { height: 100%; background: var(--mod-color); border-radius: 100px; }
+.mc-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+.mc-cta { color: var(--mod-color); font-weight: 700; font-family: "IBM Plex Sans", sans-serif; }
+
+/* ---------- Progress overview (home) ---------- */
+.progress-overview-label { margin-top: 36px; }
+.progress-overview {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.progress-group + .progress-group { border-top: 1px solid var(--line); }
+.progress-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 14px 18px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
+  text-align: left;
+  touch-action: manipulation;
+}
+.progress-head:hover { background: var(--surface-2); }
+.progress-head .chev { transition: transform 0.2s ease; color: var(--ink-faint); font-size: 0.68rem; flex-shrink: 0; }
+.progress-group.open .progress-head .chev { transform: rotate(0deg); }
+.progress-group:not(.open) .progress-head .chev { transform: rotate(-90deg); }
+.progress-head .ph-name { flex: 1; }
+.progress-head .ph-count {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 500;
+  font-size: 0.76rem;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+.progress-list { list-style: none; margin: 0; padding: 0 8px 8px; display: none; }
+.progress-group.open .progress-list { display: block; }
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 11px 10px;
+  border-radius: var(--radius-sm);
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  min-height: 44px;
+  touch-action: manipulation;
+}
+.progress-row:hover { background: var(--surface-2); color: var(--ink); }
+.progress-row.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.pr-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  color: var(--ink-faint);
+  width: 18px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.progress-row.active .pr-num { color: var(--accent); }
+.pr-check {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.progress-row.done .pr-check { background: var(--good); border-color: var(--good); }
+.progress-row.done .pr-check::after { content: "✓"; color: var(--surface); font-size: 9px; line-height: 1; font-weight: 700; }
+.pr-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+

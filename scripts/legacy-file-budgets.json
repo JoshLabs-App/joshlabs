@@ -1,0 +1,20 @@
+{
+  "_comment": "巨石拆解后水位线锁死（只减不增）与纯静态词库/音频数据白名单",
+  "lockedBudgets": {
+    "docs/ARCHITECTURE.md": 60,
+    "index.html": 560,
+    "assets/styles.css": 30,
+    "english/index.html": 120,
+    "english/style.css": 30,
+    "unlearn-english/a-decade-apart/main.js": 140,
+    "unlearn-english/a-decade-apart/style.css": 30
+  },
+  "subModuleMaxLines": 450,
+  "globalSourceMaxLines": 800,
+  "pureDataWhitelist": [
+    "unlearn-english/a-decade-apart/content/dictionary.js",
+    "unlearn-english/a-decade-apart/content/audio-manifest.js",
+    "unlearn-english/a-decade-apart/content/word-audio-manifest.js",
+    "english/data/lessons-data.js"
+  ]
+}

@@ -1,0 +1,268 @@
+/* 02-scene-gameplay.css — 场景选项、心数、XP 飘字、每日目标与排行榜 */
+/* 心数：紧挨着选项上方，答错即时掉血、恢复倒计时也在这一行里一起显示
+   （见 main.js renderHeartsDisplay）。心数清零时 #choices 会被换成 .heart-gate-msg
+   + 一个"去复习"按钮，不再是选项列表——见下面 .heart-gate-msg。 */
+.hearts-display {
+  margin: 4px 0 10px;
+}
+.hearts-row { font-size: 1.1rem; }
+.hearts-tip {
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-top: 2px;
+}
+.hearts-tip-clickable { color: var(--accent); cursor: pointer; }
+.hearts-tip-clickable:hover { text-decoration: underline; }
+.heart-gate-msg {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.choice-btn {
+  text-align: left;
+  padding: 15px 18px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  font-size: 1.08rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.choice-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.choice-btn:disabled { cursor: default; opacity: 0.6; }
+.choice-btn.wrong {
+  border-color: var(--wrong);
+  background: var(--jl-ue-wrong-soft);
+  opacity: 1;
+}
+.choice-btn.correct {
+  border-color: var(--correct);
+  background: var(--jl-ue-correct-soft);
+  opacity: 1;
+}
+.choice-btn.shake {
+  animation: shake 0.35s ease;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+
+.xp-float {
+  position: fixed;
+  font-weight: 700;
+  color: var(--correct);
+  font-size: 1rem;
+  pointer-events: none;
+  animation: xp-rise 0.9s ease-out forwards;
+  z-index: 50;
+}
+@keyframes xp-rise {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-40px); opacity: 0; }
+}
+
+/* 变量奖励：随机命中的双倍经验飘字，颜色/字号/动效都要跟普通 +XP 明显不一样，
+   让玩家一眼就能认出"这次不一样"——这就是它存在的意义，不能做得太克制。 */
+.xp-float-bonus {
+  color: var(--accent);
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-shadow: 0 0 12px var(--accent-soft);
+  animation: xp-rise-bonus 1.4s cubic-bezier(0.2, 0.8, 0.3, 1.4) forwards;
+}
+@keyframes xp-rise-bonus {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  20% { transform: translateY(-6px) scale(1.3); opacity: 1; }
+  60% { transform: translateY(-26px) scale(1.05); opacity: 1; }
+  100% { transform: translateY(-58px) scale(1); opacity: 0; }
+}
+
+/* 每日目标达成庆祝：纯 CSS 彩纸屑，JS 只负责按随机位置/颜色/延迟生成这些 span
+   再自己移除（见 celebrateDailyGoal），不依赖任何图片/音频素材。 */
+.confetti-piece {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 200;
+  animation: confetti-fall 1.1s ease-in forwards;
+}
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(260px) rotate(600deg); opacity: 0; }
+}
+
+.hint {
+  min-height: 1.2em;
+  margin-top: 14px;
+  color: var(--wrong);
+  font-size: 0.88rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.hint.visible { opacity: 1; }
+
+.sidebar {
+  flex: 1;
+  min-width: 240px;
+  background: var(--card);
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  padding: 22px;
+}
+.sidebar h3 { margin: 0 0 16px; font-family: var(--serif); font-weight: 600; font-size: 1.1rem; }
+
+.skill-row {
+  margin-bottom: 14px;
+}
+.skill-label { font-size: 0.94rem; margin-bottom: 6px; }
+.skill-bar {
+  background: var(--border);
+  border-radius: 999px;
+  height: 8px;
+  overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+.skill-xp { font-size: 0.75rem; color: var(--muted); margin-top: 3px; text-align: right; }
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+}
+
+/* 每日目标：进度条填满时 renderDailyGoal 会挂上 goal-complete，
+   celebrateDailyGoal 再强制重触发一次动画（见 main.js 的注释）。 */
+.daily-goal-card {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.daily-goal-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+}
+.daily-goal-count { color: var(--muted); font-weight: 700; }
+.daily-goal-bar {
+  height: 10px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.daily-goal-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--correct);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+.daily-goal-card.goal-complete .daily-goal-fill {
+  animation: goal-pulse 0.7s ease;
+}
+@keyframes goal-pulse {
+  0% { transform: scaleY(1); }
+  35% { transform: scaleY(1.8); }
+  100% { transform: scaleY(1); }
+}
+
+/* 排行榜：走独立的 english_game_leaderboard 表（谁都能读，只能改自己那一行），
+   跟存档表 english_game_saves 分开——见 auth.js 顶部注释。未登录也能看榜，
+   只是不会有自己那一行；自己的名次靠比对 user_id 高亮，不额外发一次请求查排名。 */
+.leaderboard-card {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.leaderboard-note { color: var(--muted); font-size: 0.8rem; margin: 2px 0 8px; }
+.leaderboard-list {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.leaderboard-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+.leaderboard-rank {
+  flex: none;
+  width: 20px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--muted);
+}
+.leaderboard-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.leaderboard-xp { flex: none; font-weight: 700; }
+.leaderboard-row-self {
+  background: var(--accent-soft);
+}
+.leaderboard-row-self .leaderboard-rank,
+.leaderboard-row-self .leaderboard-xp {
+  color: var(--accent);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--jl-ue-overlay-scrim);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.overlay.visible { display: flex; }
+
+.flashback-card {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 28px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+}
+.flashback-label { color: var(--muted); font-size: 0.85rem; margin: 0 0 6px; }
+.flashback-zh { font-size: 1.4rem; font-weight: 700; margin: 0 0 18px; }
+.flashback-feedback { min-height: 1.4em; margin-top: 14px; font-size: 0.9rem; }
+
+.transition-en { font-size: 1.1rem; font-style: italic; margin: 0 0 8px; }
+.transition-en.hidden, .transition-zh.hidden { display: none; }
+.transition-zh { color: var(--muted); font-size: 0.95rem; margin: 0 0 22px; }
+

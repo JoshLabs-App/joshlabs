@@ -1,0 +1,351 @@
+/* 03-overlays-dialogue.css — 章节转场、闪回拼词、角色/成就弹层与对话总览页 */
+/* 章节卡：跨章节（不只是跨场景）才会出现，比下面那句"次日/几天后"式的小过场
+   更有仪式感——用来让读者明确意识到"故事换了一个新的生活领域"，见 main.js
+   goToNextScene() 里 CHAPTER_INDEX 的查找逻辑。*/
+.transition-chapter-card {
+  margin: 0 0 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.transition-chapter-card.hidden { display: none; }
+.transition-chapter-num {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.transition-chapter-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.6rem;
+}
+
+.flashback-answer {
+  min-height: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px;
+  padding: 10px;
+  border: 1.5px dashed var(--border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.flashback-answer.build-correct { border-color: var(--correct); border-style: solid; background: var(--jl-ue-correct-soft); }
+.flashback-answer.build-wrong { border-color: var(--wrong); border-style: solid; background: var(--jl-ue-wrong-soft); }
+.flashback-wordbank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.word-chip {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.word-chip:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.word-chip:disabled { cursor: default; }
+.word-chip.placed { background: var(--accent-soft); border-color: var(--accent); }
+
+.end-screen {
+  max-width: 480px;
+  margin: 60px auto;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 40px 30px;
+}
+.end-screen h2 { margin-top: 0; }
+#end-summary p { margin: 8px 0; color: var(--ink); }
+
+.account-wrap { position: relative; }
+.account-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  min-width: 200px;
+  box-shadow: var(--jl-ue-card-shadow);
+  z-index: 60;
+  text-align: left;
+}
+.account-menu-email { font-size: 0.85rem; color: var(--muted); margin: 0 0 10px; word-break: break-all; }
+.menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 6px;
+  border: none;
+  background: none;
+  font-size: 0.92rem;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 8px;
+  font-family: inherit;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+.menu-item:hover { background: var(--accent-soft); color: var(--accent); }
+.menu-divider { height: 1px; background: var(--border); margin: 6px 0; }
+
+.auth-card { max-width: 320px; position: relative; text-align: left; }
+.auth-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: none;
+  background: none;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+.auth-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  font-size: 1rem;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.auth-full-btn { display: block; width: 100%; margin-bottom: 10px; }
+.auth-hint { color: var(--muted); font-size: 0.85rem; margin: 0 0 10px; }
+.auth-divider { text-align: center; color: var(--muted); font-size: 0.8rem; margin: 4px 0 10px; }
+.auth-error { color: var(--wrong); font-size: 0.85rem; min-height: 1.2em; margin: 4px 0 0; }
+
+/* 角色定制：头像选择器，一排 emoji 按钮，选中态用 accent 描边 */
+.avatar-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.avatar-option {
+  width: 48px;
+  height: 48px;
+  font-size: 1.5rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+.avatar-option:hover { border-color: var(--accent); }
+.avatar-option.selected { border-color: var(--accent); background: var(--accent-soft); }
+
+/* 上传照片当头像：跟 emoji 选项二选一，见 main.js 的 pendingAvatarImage——
+   选了照片会自动清掉 emoji 的选中态，反过来点 emoji 也会清掉待存的照片。 */
+.avatar-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1.5px dashed var(--border);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.avatar-upload-row:hover { border-color: var(--accent); background: var(--accent-soft); }
+.avatar-upload-preview {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+.avatar-upload-preview img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-upload-row.selected .avatar-upload-preview { border-color: var(--accent); }
+.avatar-upload-text { font-size: 0.88rem; color: var(--muted); }
+.avatar-upload-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+/* 成就墙：网格卡片，未解锁灰置+锁图标 */
+.achievements-card { max-width: 480px; }
+.achievements-hint { color: var(--muted); font-size: 0.82rem; margin: 0 0 16px; }
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+.achievement-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 8px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+.achievement-card.locked {
+  opacity: 0.5;
+  cursor: default;
+}
+.achievement-card.unlocked:hover { border-color: var(--accent); background: var(--accent-soft); }
+.achievement-card.equipped { border-color: var(--accent); background: var(--accent-soft); }
+.achievement-card-icon { font-size: 1.8rem; }
+.achievement-card-title { font-size: 0.78rem; text-align: center; line-height: 1.3; }
+
+/* 成就解锁提示：居中卡片，比 .xp-float 醒目，停留久一点 */
+.achievement-toast {
+  position: fixed;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--ink);
+  color: var(--jl-ue-on-accent);
+  padding: 14px 20px;
+  border-radius: 14px;
+  box-shadow: var(--jl-ue-popup-shadow);
+  z-index: 200;
+  cursor: pointer;
+  animation: achievement-toast-in 0.3s ease;
+}
+.achievement-toast-out { animation: achievement-toast-out 0.25s ease forwards; }
+.achievement-toast-icon { font-size: 1.8rem; }
+.achievement-toast-label { font-size: 0.75rem; opacity: 0.7; }
+.achievement-toast-title { font-size: 1rem; font-weight: 700; }
+@keyframes achievement-toast-in {
+  0% { opacity: 0; transform: translateX(-50%) translateY(-16px); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@keyframes achievement-toast-out {
+  0% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+}
+
+.hidden { display: none; }
+
+@media (max-width: 640px) {
+  .layout { flex-direction: column; align-items: stretch; }
+  .scene-panel, .sidebar { min-width: 0; width: 100%; }
+  .app-topbar { flex-wrap: wrap; justify-content: center; }
+}
+
+/* 对话总览页（dialogue.html）：把所有台词摊平列成聊天记录，
+   NPC 靠左、玩家靠右，点单句播放/整段连续播放都在这一块样式里。 */
+.t-page {
+  max-width: 720px;
+  margin: 0 auto 60px;
+  padding: 0 20px;
+}
+
+.t-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  padding: 14px 0;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.t-count { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+
+.t-scene-head {
+  margin: 30px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.t-scene-head:first-child { margin-top: 4px; }
+.t-scene-title { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; }
+.t-scene-sub { color: var(--muted); font-size: 0.85rem; }
+
+.t-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.t-row-player { flex-direction: row-reverse; }
+
+.t-avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+}
+.t-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.t-avatar-player { background: var(--border); }
+
+.t-bubble {
+  max-width: 76%;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+}
+.t-bubble:hover { border-color: var(--accent); }
+.t-bubble:active { transform: scale(0.98); }
+.t-row-player .t-bubble { background: var(--jl-ue-player-bubble); }
+.t-en { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.t-zh { color: var(--muted); font-size: 0.88rem; margin-top: 3px; }
+
+.t-row.t-playing .t-bubble {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* 隐藏中文模式下，点单句临时把这一行的翻译露出来（dialogue.js 里 3 秒后自动收回）——
+   选择器权重要压过上面通用的 body.hide-zh .zh-inline { display: none }。 */
+body.hide-zh .t-row.t-zh-reveal .t-zh.zh-inline {
+  display: block;
+}
+
+.t-sentinel { height: 1px; }
+
+@media (max-width: 640px) {
+  .t-bubble { max-width: 84%; }
+}

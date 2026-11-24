@@ -1,0 +1,23 @@
+{
+  "name": "joshlabs-portal",
+  "version": "2026.11.24",
+  "private": true,
+  "type": "module",
+  "description": "JoshLabs 静态门户与子产品群 · 零构建工程治理与秒级门禁底座",
+  "scripts": {
+    "prepare": "node scripts/install-git-hooks.mjs",
+    "sync:theme": "node scripts/sync-theme-tokens.mjs",
+    "sync:theme:check": "node scripts/sync-theme-tokens.mjs --check",
+    "map": "node scripts/gen-code-map.mjs",
+    "map:check": "node scripts/gen-code-map.mjs --check",
+    "check:colors": "node scripts/check-hardcoded-colors.mjs",
+    "check:sizes": "node scripts/check-file-sizes.mjs",
+    "clean:temp": "node scripts/clean-temp.mjs",
+    "test": "node scripts/smoke-test.mjs",
+    "fast": "npm run sync:theme:check && npm run check:colors && npm run check:sizes && npm run map:check",
+    "check": "npm run fast && npm test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
