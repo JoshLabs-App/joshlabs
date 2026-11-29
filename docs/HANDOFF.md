@@ -14,7 +14,7 @@
 3. **单一系统色彩总表 + 零野生色值门禁 + 暗色 OS `color-scheme` 防护**：
    - `assets/theme-palette.mjs` 成对维护浅色（163 项）与深色（71 项）令牌，`npm run sync:theme` 生成零特异性 `:where(...)` `assets/tokens.css`，并为 `[data-theme="light"]` / `[data-theme="dark"]` 显式对齐 `color-scheme: light` / `dark`，杜绝暗色系统下浅色页 `<button>` 继承浏览器白字导致白底白字（WCAG 对比度实测 `15.26:1`）。
    - `scripts/check-hardcoded-colors.mjs` 对全部新建/拆分模块实行野生色值 `0` 容忍；历史未动子页由 `scripts/legacy-color-budgets.json` 冻结水位线约束（只减不增）。
-4. **全端底栏三大标配（全站 33 个 HTML 页面全覆盖）**：
+4. **底栏三件套（2026-11-29 起只剩 Cabinet-X 3 页挂载，见 D-7；以下为原始描述）**：
    - `assets/site-shell-bar.js` + `assets/css/05-shell-bar.css` + `web-version.json`：常驻轻量版本号戳（`v2026.11.24`）+ 后台静默探活、`Alt+Shift+C` 准星源码定位探针（管理员态醒目；访客态 `data-jl-probe-tier="muted"` 低饱和常驻可见，绝不隐藏）、桌面端一键切换 `390×844` 1:1 手机预览模型（`Esc` 0ms 切回并还原滚动位置）。
 5. **5 个 >800 行巨石源码无损拆解（全仓源码 ≤800 行，新拆分子模块 ≤450 行）**：
    - `index.html`：816 → 527 行（抽离 `assets/home.js`、`assets/css/03b-home-flagship.css`）
@@ -44,6 +44,6 @@ npm run clean:temp   # 安全清理外置缓存过期项
 
 - **严禁直接手改 `assets/tokens.css` 或 `docs/CODE_MAP.md`**：必须改 `assets/theme-palette.mjs` 后跑 `npm run sync:theme`，以及源码变动后跑 `npm run map`。
 - **`tokens.css` 必须保持 `:where(:root)` 零特异性且对齐 `color-scheme`**：否则系统暗色模式下会覆盖子应用语义色或导致原生 `<button>` 继承白字。
-- **访客态定位键严禁隐藏**：`#jl-code-probe-btn[data-jl-probe-tier="muted"]` 必须保持低饱和常驻可见，禁止写 `display: none` 或 `hidden`。
+- **底栏只给 Cabinet-X**：其余页面不得再挂 `site-shell-bar.js` / `05-shell-bar.css`（`npm test` 会拦）。Cabinet-X 内**访客态定位键严禁隐藏**：`#jl-code-probe-btn[data-jl-probe-tier="muted"]` 必须保持低饱和常驻可见，禁止写 `display: none` 或 `hidden`。
 
 更新于 2026-11-24

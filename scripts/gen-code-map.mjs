@@ -136,7 +136,7 @@ const md = `# 00JoshLabs 全局代码导航地图（自动生成）
 | 业务域 | 唯一入口 / 真源模块 | 关联样式 / 子模块 | 校验门禁 |
 | :--- | :--- | :--- | :--- |
 | **全站单一色彩总表** | \`assets/theme-palette.mjs\` → \`assets/tokens.css\` | \`scripts/sync-theme-tokens.mjs\` · \`scripts/legacy-color-budgets.json\` | \`npm run sync:theme:check\` · \`npm run check:colors\` |
-| **全端底栏三大标配** | \`assets/site-shell-bar.js\` · \`web-version.json\` | \`assets/css/05-shell-bar.css\`（定位探针 + 版本戳 + \`390×844\` 手机预览） | \`npm test\` |
+| **Cabinet-X 专用底栏**（其余页面 2026-11-29 已去掉） | \`assets/site-shell-bar.js\` · \`web-version.json\` | \`assets/css/05-shell-bar.css\`（仅 \`cabinet-x/*\` 页面单独引用） | \`npm test\` |
 | **门户首页与产品子页** | \`index.html\` · \`assets/home.js\` | \`assets/styles.css\` → \`assets/css/01a..04-*.css\` | \`npm run check\` |
 | **English +1 课程应用** | \`english/index.html\` · \`english/style.css\` | \`english/css/01..03b-*.css\` · \`english/js/01..02-*.js\` · \`english/data/lessons-data.js\` | \`npm run check\` |
 | **十年之约剧情游戏** | \`unlearn-english/a-decade-apart/index.html\` · \`main.js\` | \`css/01..03-*.css\` · \`js/01..04-*.js\` · \`auth.js\` · \`dialogue.js\` | \`npm run check\` |
@@ -161,7 +161,7 @@ ${dataRows.join('\n')}
 
 ---
 
-## 4. 全端底栏交互锚点（\`data-jl-nav-id\`）与探针定位源（\`data-jl-src\`）
+## 4. Cabinet-X 底栏交互锚点（\`data-jl-nav-id\`）与探针定位源（\`data-jl-src\`）
 
 - **\`data-jl-nav-id\`**：${anchors.navIds.join(' · ')}
 - **\`data-jl-src\`**：${anchors.srcTags.join(' · ')}
@@ -173,7 +173,7 @@ ${dataRows.join('\n')}
 | 场景 | 正确做法 | 严禁操作 |
 | :--- | :--- | :--- |
 | **新增或修改颜色** | 修改 \`assets/theme-palette.mjs\` 后执行 \`npm run sync:theme\` | 严禁在业务 CSS/JS/HTML 硬编码 \`#hex\` / \`rgb()\` / \`hsl()\` |
-| **未登录 / 访客态定位键** | 保持 \`#jl-code-probe-btn[data-jl-probe-tier="muted"]\` 低饱和常驻可见 | 严禁对访客态设置 \`display: none\` 或 \`hidden\` |
+| **底栏挂载范围** | 只在 \`cabinet-x/*\` 页面挂 \`site-shell-bar.js\` + \`05-shell-bar.css\`；Cabinet-X 内访客态定位键保持低饱和常驻可见 | 严禁在其他页面重新挂底栏；严禁对访客态设置 \`display: none\` 或 \`hidden\` |
 | **修改源码行数水位** | 单模块严控 \`≤ 450\` 行，入口受 \`scripts/legacy-file-budgets.json\` 锁死 | 严禁突破预算或回退成 >800 行巨石文件 |
 | **本地缓存与临时产物** | 统一落入 \`/Users/joshua/Desktop/APP/TEMP/00JoshLabs-TEMP/\` | 严禁往 Git 仓库根目录堆放临时截图、日志或未忽略缓存 |
 `;

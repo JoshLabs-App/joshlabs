@@ -57,5 +57,10 @@
 - **为什么**：Josh「好师傅目前我想让它先下掉，包括网页，因为这个没有开发好，然后 Vercel 关停掉」。注：Vercel 另一团队 `joshlabsapp` 下的 `askbibleme` 因仍在承接 `askbible.joshlabs.app` 及刚刚合并的提交（且 `askbible.me` Worker 当前报 500/1101），暂未删除，待 Josh 确认。
 - **日期**：2026-11-20（已上线）
 
+### D-7 去掉底部版本戳 / 定位探针 / 1:1 手机预览，仅 Cabinet-X 保留（2026-11-29）
+- **决定了什么**：除 `cabinet-x/*` 3 个页面外，其余 30 个 HTML 页面去掉 `assets/site-shell-bar.js` 挂载和 `05-shell-bar.css` 引用（`assets/styles.css`、`english/style.css`、`unlearn-english/a-decade-apart/style.css` 的 `@import` 及 `unlearn-english/index.html`、`tj.html` 的 `<link>` 一并删）；`index.html` / `english/index.html` 上只为探针服务的 `data-jl-src` 属性删掉；`site-shell-bar.js` 去掉 English 侧栏挂载分支和其他页面的探针回退路径。`npm test` 改为断言：只有 Cabinet-X 页面挂底栏，其余页面一律不得挂。
+- **为什么**：JOSHUA「全面查所有的软件，都不要这个1:1 定位 版本号，只有X需要」。这条底栏的「新版就绪」只是提示点刷新，不是静默热更新，所以其余页面整条去掉不影响更新（静态页本来每次打开就是最新）。
+- **日期**：2026-11-29（已上线）
+
 ## 已作废
 

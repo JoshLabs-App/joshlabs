@@ -1,5 +1,5 @@
 /* ==========================================================================
-   assets/site-shell-bar.js — 全端通用底栏三大标配（原生零依赖）
+   assets/site-shell-bar.js — Cabinet-X 专用底栏（原生零依赖；2026-11-29 起只有 cabinet-x/* 页面挂载）
    ① 常驻轻量版本号戳 + /web-version.json 后台静默比对
    ② Alt+Shift+C 准星源码定位探针（访客态低饱和常驻可见，严禁彻底隐藏）
    ③ 桌面端一键切换 390×844 1:1 手机预览模型（Esc 0ms 切回并还原滚动位置）
@@ -40,18 +40,6 @@
 
   function resolveFallbackSource() {
     var p = window.location.pathname || "/";
-    if (p === "/" || p === "/index.html") return "index.html";
-    if (p.indexOf("/english/audio/") === 0) return p.slice(1);
-    if (p.indexOf("/english/privacy") === 0) return "english/privacy/index.html";
-    if (p.indexOf("/english/terms") === 0) return "english/terms/index.html";
-    if (p.indexOf("/english") === 0) return "english/index.html <- english/js/02-views-app.js";
-    if (p.indexOf("/unlearn-english/a-decade-apart/dialogue") === 0) {
-      return "unlearn-english/a-decade-apart/dialogue.html <- dialogue.js";
-    }
-    if (p.indexOf("/unlearn-english/a-decade-apart") === 0) {
-      return "unlearn-english/a-decade-apart/index.html <- main.js";
-    }
-    if (p === "/tj" || p === "/tj.html") return "tj.html <- assets/tj.js";
     var clean = p.replace(/^\/+/, "").replace(/\/+$/, "");
     return clean.endsWith(".html") ? clean : clean + "/index.html";
   }
@@ -111,12 +99,8 @@
     '</div>';
 
   var hostFooter = document.querySelector(".site-footer") || document.querySelector("footer");
-  var englishSidebar = document.getElementById("sidebar");
   if (hostFooter) {
     hostFooter.appendChild(bar);
-  } else if (englishSidebar) {
-    bar.classList.add("jl-utility-bar--sidebar");
-    englishSidebar.appendChild(bar);
   } else {
     var wrapFooter = document.createElement("footer");
     wrapFooter.className = "jl-utility-footer";

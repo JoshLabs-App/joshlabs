@@ -54,7 +54,7 @@ assert.doesNotMatch(
 );
 assert.match(shellCss, /width:\s*390px;\s*\n\s*height:\s*844px;/, 'Mobile preview must enforce 390x844 dimensions');
 
-// 4. Verify all HTML pages mount site-shell-bar.js
+// 4. 底栏（版本戳/定位/1:1 手机预览）只允许 Cabinet-X 页面挂载（JOSHUA 2026-11-29「只有X需要」）
 function collectHtml(dir, out = []) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
     if (['.git', 'node_modules', '.secrets', '.venv-porkbun', 'tmp', '.cache', '.worktrees'].includes(ent.name)) continue;
@@ -68,7 +68,11 @@ const htmlFiles = collectHtml(root);
 for (const abs of htmlFiles) {
   const rel = path.relative(root, abs).replaceAll('\\', '/');
   const html = fs.readFileSync(abs, 'utf8');
-  assert.match(html, /site-shell-bar\.js/, `${rel} must include site-shell-bar.js`);
+  if (rel.startsWith('cabinet-x/')) {
+    assert.match(html, /site-shell-bar\.js/, `${rel} must include site-shell-bar.js (Cabinet-X keeps the utility bar)`);
+  } else {
+    assert.doesNotMatch(html, /site-shell-bar\.js|05-shell-bar\.css|data-jl-src=/, `${rel} must NOT mount the utility bar (only Cabinet-X keeps it)`);
+  }
 }
 
 // 5. Ephemeral HTTP server end-to-end static route & sub-module load verification

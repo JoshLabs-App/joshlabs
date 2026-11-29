@@ -1,5 +1,5 @@
 /* ==========================================================================
-   05-shell-bar.css — 全端通用底栏三大标配样式
+   05-shell-bar.css — Cabinet-X 专用底栏样式（2026-11-29 起其余页面已去掉，只由 cabinet-x/* 页面单独 <link>）
    ① 常驻轻量版本号戳（静默巡检 /web-version.json）
    ② Alt+Shift+C 准星源码定位探针（管理员高亮 / 访客态低饱和常驻可见，严禁隐藏）
    ③ 桌面端一键切换 390×844 1:1 手机预览模型
@@ -25,14 +25,6 @@
   font-size: 12px;
   line-height: 1.3;
   color: var(--jl-bar-muted);
-}
-
-.jl-utility-bar--sidebar {
-  margin-top: 0;
-  padding: 10px 14px;
-  border-top: 1px solid var(--jl-bar-border);
-  background: var(--jl-bar-bg);
-  flex-shrink: 0;
 }
 
 .jl-utility-group {
