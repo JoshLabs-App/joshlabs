@@ -7,3 +7,7 @@
 /.github/* / 302
 /AGENTS.md / 302
 /README.md / 302
+
+# 旧网页版《十年之约》（Supabase 登录）停用，整体跳新版 v2（JOSHUA 2026-12-01，邮箱确认登录标准）
+/unlearn-english https://unlearn.joshlabs.app/ 301
+/unlearn-english/* https://unlearn.joshlabs.app/ 301
