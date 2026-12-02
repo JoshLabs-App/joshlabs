@@ -6,7 +6,7 @@
 //   JOSHLABS_SUPABASE_URL           — Shared Supabase URL (JoshMoney)
 //   JOSHLABS_SUPABASE_SERVICE_KEY   — Shared Supabase service role key (never leaves this server)
 
-const ALLOWED_EMAIL = "josh.zeng.ca@gmail.com";
+const ALLOWED_EMAIL = "hello@askbible.me";
 
 export async function onRequest(ctx) {
   const { request, env } = ctx;
