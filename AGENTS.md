@@ -52,7 +52,7 @@
 | 线上域名 | `https://joshlabs.app` |
 | CF Account ID | `652050e08d4a384c7cbe975ea02fb52c` |
 | CF Pages 项目名 | `joshlabs2026` |
-| 联系邮箱 | `josh.zeng.ca@gmail.com` |
+| 联系邮箱 | `hello@askbible.me` |
 
 ### 发布方式（只用脚本）
 
