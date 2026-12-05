@@ -82,6 +82,7 @@
 | `scripts/seo/gsc-probe.mjs` | 20 | Quick connectivity check: prints how many rows GSC returns for the last 28 d |
 | `scripts/seo/measure.mjs` | 106 | Measure current Google rankings for every watchword and append to rank-histo |
 | `scripts/smoke-test.mjs` | 139 | 00JoshLabs 本地页面加载、拆解无损回归与全端底栏标配冒烟验证（smoke-test.mjs） · `collectHtml()`(L58) |
+| `scripts/speed-check.mjs` | 11 | 每晚速度体检（JOSHUA 2026-12-04）：由 ~/bin/speed-nightly.mjs 调用；只读线上正式站。 |
 | `scripts/sync-theme-tokens.mjs` | 30 | 将唯一系统配色真源 `assets/theme-palette.mjs` 自动同步至 `assets/tokens.css`。 |
 | `selah-my/index.html` | 192 | HTML 页面：Selah.my — Quiet rest · JoshLabs |
 | `selah-my/privacy/index.html` | 165 | HTML 页面：Selah.my Privacy Policy · JoshLabs |

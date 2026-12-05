@@ -47,3 +47,5 @@ npm run clean:temp   # 安全清理外置缓存过期项
 - **底栏只给 Cabinet-X**：其余页面不得再挂 `site-shell-bar.js` / `05-shell-bar.css`（`npm test` 会拦）。Cabinet-X 内**访客态定位键严禁隐藏**：`#jl-code-probe-btn[data-jl-probe-tier="muted"]` 必须保持低饱和常驻可见，禁止写 `display: none` 或 `hidden`。
 
 更新于 2026-11-24
+
+- 每晚速度体检（2026-12-04）：`scripts/speed-check.mjs`（公用 `~/bin/speed-lib.mjs`）由 `~/bin/speed-nightly.mjs` 每晚 02:30 调用，结果在 `docs/perf/nightly/`。
