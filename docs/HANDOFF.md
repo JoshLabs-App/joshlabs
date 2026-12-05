@@ -5,6 +5,8 @@
 
 ## 当前状态
 
+- 2026-12-05 已接入边界门禁 `check-boundaries`（基线 0）与 `docs/OWNERSHIP.md`，见 D-8；动代码前先读 OWNERSHIP。
+
 已完成 `00JoshLabs` 全仓工程治理看齐、>800 行巨石文件无损拆解及阶段 3 反方审查独立实机验收 `PASS`（本地干净提交至 `HEAD`，未推送线上部署）：
 
 1. **在途业务改动保护**：完整保留首页 `AI 内参实验室 / AI Insider Lab` 全链路入口与 `assets/icons/ai-insider-lab.png`。

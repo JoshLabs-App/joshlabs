@@ -14,8 +14,9 @@
     "check:sizes": "node scripts/check-file-sizes.mjs",
     "clean:temp": "node scripts/clean-temp.mjs",
     "test": "node scripts/smoke-test.mjs",
-    "fast": "npm run sync:theme:check && npm run check:colors && npm run check:sizes && npm run map:check",
-    "check": "npm run fast && npm test"
+    "fast": "npm run sync:theme:check && npm run check:colors && npm run check:sizes && npm run check:boundaries && npm run map:check",
+    "check": "npm run fast && npm test",
+    "check:boundaries": "node scripts/check-boundaries.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

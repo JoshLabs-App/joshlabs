@@ -29,3 +29,11 @@ scripts/*
 !scripts/install-git-hooks.mjs
 !scripts/pre-commit-fast.mjs
 !scripts/smoke-test.mjs
+!scripts/speed-check.mjs
+!scripts/check-boundaries.mjs
+!scripts/boundaries.config.json
+!scripts/boundaries-baseline.json
+
+# 定时任务产物（每晚速度体检等）不进库
+docs/perf/nightly/
+docs/perf/runs/

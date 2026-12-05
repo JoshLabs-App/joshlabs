@@ -1,0 +1,62 @@
+{
+  "maxLines": 800,
+  "scan": [
+    "assets",
+    "english",
+    "unlearn-english",
+    "functions",
+    "scripts",
+    "index.html",
+    "tj.html",
+    "cabinet-x",
+    "jietuyi",
+    "josh-load",
+    "joshbox",
+    "joshmoney",
+    "photo-porter",
+    "selah-my"
+  ],
+  "skip": "(^|/)(node_modules|tmp|\\.worktrees|audio|images)(/|$)|^unlearn-english/a-decade-apart/content/(dictionary|audio-manifest|word-audio-manifest)\\.js$|^english/data/lessons-data\\.js$|^assets/tokens\\.css$|^scripts/(publish\\.mjs|porkbun_dns_setup\\.py)$",
+  "ext": "\\.(mjs|js|css|html)$",
+  "aliases": {},
+  "rules": [
+    [
+      "functions/",
+      [
+        "assets/",
+        "english/",
+        "unlearn-english/",
+        "scripts/"
+      ],
+      "Pages Functions（Worker）不得引用前端或工具脚本"
+    ],
+    [
+      "assets/",
+      [
+        "scripts/",
+        "functions/",
+        "english/",
+        "unlearn-english/"
+      ],
+      "门户公共层不得依赖子产品、Worker 或工具脚本"
+    ],
+    [
+      "english/",
+      [
+        "scripts/",
+        "functions/",
+        "unlearn-english/"
+      ],
+      "English +1 不得依赖其它子产品、Worker 或工具脚本"
+    ],
+    [
+      "unlearn-english/",
+      [
+        "scripts/",
+        "functions/",
+        "english/"
+      ],
+      "十年之约不得依赖其它子产品、Worker 或工具脚本"
+    ]
+  ]
+}

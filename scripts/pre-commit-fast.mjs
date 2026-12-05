@@ -27,6 +27,7 @@ for (const gate of [
   ['scripts/sync-theme-tokens.mjs', '--check'],
   ['scripts/check-hardcoded-colors.mjs'],
   ['scripts/check-file-sizes.mjs'],
+  ['scripts/check-boundaries.mjs'],
 ]) {
   const res = spawnSync(process.execPath, gate.map((p, i) => (i === 0 ? path.join(rootDir, p) : p)), {
     cwd: rootDir,

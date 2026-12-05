@@ -62,5 +62,10 @@
 - **为什么**：JOSHUA「全面查所有的软件，都不要这个1:1 定位 版本号，只有X需要」。这条底栏的「新版就绪」只是提示点刷新，不是静默热更新，所以其余页面整条去掉不影响更新（静态页本来每次打开就是最新）。
 - **日期**：2026-11-29（已上线）
 
+### D-8 AI 友好架构与防互窜治理（2026-12-05）
+- **决定了什么**：接入 `scripts/check-boundaries.mjs`（依赖方向 + 单文件 ≤800 行，规则 `scripts/boundaries.config.json`，基线 0 条），挂进 `npm run fast/check`、提交前钩子与 `scripts/publish.mjs` 开头；新增 `docs/OWNERSHIP.md`；`docs/perf/nightly` 等定时产物出库；`docs/CODE_MAP.md` 去掉行数与 `(L数字)` 行号。
+- **为什么**：JOSHUA 全系统一（样板 01AskBible D-303）：AI 精准定位、并行会话不互窜、工作区干净；生成文件写行数会让每次编辑都出改动引发冲突。
+- **日期**：2026-12-05
+
 ## 已作废
 

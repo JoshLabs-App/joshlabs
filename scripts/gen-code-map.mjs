@@ -62,9 +62,9 @@ function extractSymbols(rel, lines) {
   const syms = [];
   for (let i = 0; i < lines.length; i++) {
     const fn = lines[i].match(/^(?:export\s+)?(?:async\s+)?function\s+([A-Za-z0-9_]+)\s*\(/);
-    if (fn) syms.push(`\`${fn[1]}()\`(L${i + 1})`);
+    if (fn) syms.push(`\`${fn[1]}()\``);
     const ex = lines[i].match(/^export\s+const\s+([A-Za-z0-9_]+)\b/);
-    if (ex) syms.push(`\`${ex[1]}\`(L${i + 1})`);
+    if (ex) syms.push(`\`${ex[1]}\``);
     if (syms.length >= 8) break;
   }
   return syms;
@@ -79,10 +79,10 @@ function scanProbeAnchors(allFiles) {
     const lines = fs.readFileSync(abs, 'utf8').split('\n');
     lines.forEach((line, idx) => {
       for (const m of line.matchAll(/data-jl-nav-id=["']([^"']+)["']/g)) {
-        navIds.push(`\`${m[1]}\` → \`${rel}\`(L${idx + 1})`);
+        navIds.push(`\`${m[1]}\` → \`${rel}\``);
       }
       for (const m of line.matchAll(/data-jl-src=["']([^"']+)["']/g)) {
-        srcTags.push(`\`${m[1]}\` → \`${rel}\`(L${idx + 1})`);
+        srcTags.push(`\`${m[1]}\` → \`${rel}\``);
       }
     });
   }
@@ -112,22 +112,22 @@ for (const abs of allAbs) {
   }
 
   if (pureDataSet.has(rel)) {
-    dataRows.push(`| \`${rel}\` | ${count} | 纯静态词库 / 音频映射 / 课程数据（白名单豁免拆分） |`);
+    dataRows.push(`| \`${rel}\` | 纯静态词库 / 音频映射 / 课程数据（白名单豁免拆分） |`);
     continue;
   }
 
   const desc = summarizeFile(rel, lines);
   const syms = extractSymbols(rel, lines);
   const detail = syms.length > 0 ? `${desc} · ${syms.join(' ')}` : desc;
-  coreRows.push(`| \`${rel}\` | ${count} | ${detail} |`);
+  coreRows.push(`| \`${rel}\` | ${detail} |`);
 }
 
 const anchors = scanProbeAnchors(allAbs);
 
 const md = `# 00JoshLabs 全局代码导航地图（自动生成）
 
-> 由 \`scripts/gen-code-map.mjs\` 自动扫描真实文件与精确行号生成（\`npm run map\` 刷新，\`npm run map:check\` 校验）。
-> **AI 使用铁律**：先查本表定位文件与行号，严禁盲读大体积词库/音频清单数据，遵守 \`docs/ARCHITECTURE.md\` 边界契约。
+> 由 \`scripts/gen-code-map.mjs\` 自动扫描真实文件生成（不写行数，免并行冲突）（\`npm run map\` 刷新，\`npm run map:check\` 校验）。
+> **AI 使用铁律**：先查本表定位文件，再 \`rg -n\` 找行，严禁盲读大体积词库/音频清单数据，遵守 \`docs/ARCHITECTURE.md\` 边界契约。
 
 ---
 
@@ -146,17 +146,17 @@ const md = `# 00JoshLabs 全局代码导航地图（自动生成）
 
 ## 2. 核心源码模块索引（全部 ≤ 800 行，新拆分子模块 ≤ 450 行）
 
-| 文件路径 | 行数 | 用途与导出符号（精确行号） |
-| :--- | :---: | :--- |
+| 文件路径 | 用途与导出符号 |
+| :--- | :--- |
 ${coreRows.join('\n')}
-| \`unlearn-english/a-decade-apart/content/chapter1..94.js\` | ${chapterMin}–${chapterMax} (${chapterCount} 文件) | 十年之约第 1–94 章静态对话节点与选项脚本 |
+| \`unlearn-english/a-decade-apart/content/chapter1..94.js\` | 十年之约第 1–94 章静态对话节点与选项脚本 |
 
 ---
 
 ## 3. 纯静态数据白名单（豁免拆分，保持原位零回归加载）
 
-| 文件路径 | 行数 | 白名单说明 |
-| :--- | :---: | :--- |
+| 文件路径 | 白名单说明 |
+| :--- | :--- |
 ${dataRows.join('\n')}
 
 ---
