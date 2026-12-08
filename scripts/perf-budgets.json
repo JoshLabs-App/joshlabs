@@ -1,0 +1,124 @@
+{
+ "_说明": "发布前速度 / 版面门禁，全系规范 APP/skills/joshlabs-dev/references/perf-gate.md。标准 = JOSHUA 2026-12-08 定的天花板；pages 里每页每档的数字 = 水位线，只降不升（node scripts/perf-gate.mjs --tighten 自动收）。任何数字调高都必须先在「放宽记录」写 JOSHUA 原话，否则门禁不过。存量超标 = 接入门禁时已超标准的页，只卡水位线，修好后删掉这个字段。",
+ "标准": {
+  "phone": {
+   "fcp": 1800,
+   "load": 3000
+  },
+  "desktop": {
+   "fcp": 1000,
+   "load": 1500
+  },
+  "首屏传输KB": {
+   "客户页": 500,
+   "工作台": 2000
+  }
+ },
+ "网络": {
+  "phone": {
+   "视口": {
+    "width": 390,
+    "height": 844
+   },
+   "手机": true,
+   "往返ms": 100,
+   "下行Mbps": 9,
+   "CPU减速": 4
+  },
+  "desktop": {
+   "视口": {
+    "width": 1280,
+    "height": 800
+   },
+   "手机": false,
+   "往返ms": 40,
+   "下行Mbps": 40,
+   "CPU减速": 1
+  }
+ },
+ "pages": [
+  {
+   "dist": "web",
+   "path": "/",
+   "名": "官网首页",
+   "类": "客户页",
+   "phone": {
+    "kb": 1230,
+    "fcp": 1200,
+    "load": 1600
+   },
+   "desktop": {
+    "kb": 1230,
+    "fcp": 600,
+    "load": 700
+   },
+   "存量超标": "O-8"
+  },
+  {
+   "dist": "web",
+   "path": "/english/",
+   "名": "英语产品页",
+   "类": "客户页",
+   "phone": {
+    "kb": 230,
+    "fcp": 850,
+    "load": 1200
+   },
+   "desktop": {
+    "kb": 230,
+    "fcp": 600,
+    "load": 750
+   }
+  },
+  {
+   "dist": "web",
+   "path": "/cabinet-x/",
+   "名": "Cabinet-X 介绍页",
+   "类": "客户页",
+   "phone": {
+    "kb": 80,
+    "fcp": 900,
+    "load": 900
+   },
+   "desktop": {
+    "kb": 80,
+    "fcp": 550,
+    "load": 550
+   }
+  },
+  {
+   "dist": "web",
+   "path": "/joshbox/",
+   "名": "JoshBox 介绍页",
+   "类": "客户页",
+   "phone": {
+    "kb": 740,
+    "fcp": 900,
+    "load": 900
+   },
+   "desktop": {
+    "kb": 740,
+    "fcp": 550,
+    "load": 550
+   },
+   "存量超标": "O-8"
+  },
+  {
+   "dist": "web",
+   "path": "/selah-my/",
+   "名": "selah.my 介绍页",
+   "类": "客户页",
+   "phone": {
+    "kb": 120,
+    "fcp": 900,
+    "load": 900
+   },
+   "desktop": {
+    "kb": 120,
+    "fcp": 550,
+    "load": 550
+   }
+  }
+ ],
+ "放宽记录": []
+}

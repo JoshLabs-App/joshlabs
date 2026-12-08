@@ -77,6 +77,7 @@
 | `scripts/clean-temp.mjs` | 00JoshLabs 外置临时目录清理脚本（统一外置至 /Users/joshua/Desktop/APP/TEMP/00JoshLabs-TEMP/） · `getActiveWorktrees()` `removeItem()` |
 | `scripts/gen-code-map.mjs` | 自动生成 docs/CODE_MAP.md（00JoshLabs 零盲搜全局代码导航地图） · `walk()` `summarizeFile()` `extractSymbols()` `scanProbeAnchors()` |
 | `scripts/install-git-hooks.mjs` | 静态模块 |
+| `scripts/perf-gate.mjs` | 发布前速度 / 版面门禁（JOSHUA 2026-12-08，全系规范 APP/skills/joshlabs-dev/references/perf- |
 | `scripts/pre-commit-fast.mjs` | 00JoshLabs 秒级提交前门禁（pre-commit-fast.mjs） |
 | `scripts/seo/candidates.mjs` | Find "striking distance" keywords: queries where the site already ranks 2–15 |
 | `scripts/seo/gsc-client.mjs` | Minimal Google Search Console client (no npm deps). · `PROJECT_ROOT` `SITE_URL` `loadCredentials()` `b64url()` `getAccessToken()` `searchAnalytics()` `isoDate()` `daysAgo()` |

@@ -28,6 +28,8 @@ scripts/*
 !scripts/clean-temp.mjs
 !scripts/install-git-hooks.mjs
 !scripts/pre-commit-fast.mjs
+!scripts/perf-gate.mjs
+!scripts/perf-budgets.json
 !scripts/smoke-test.mjs
 !scripts/speed-check.mjs
 !scripts/check-boundaries.mjs

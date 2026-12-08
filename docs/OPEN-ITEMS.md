@@ -5,6 +5,11 @@
 
 ## 待决
 
+### O-8 官网首页、JoshBox 介绍页首屏超过客户页 500KB 标准（存量超标，2026-12-08 立）
+- **现状**：2026-12-08 接入发布前速度 / 版面门禁（`scripts/perf-gate.mjs`，规范 `APP/skills/joshlabs-dev/references/perf-gate.md`）时实测：首页 `/` 首屏 1111KB（`assets/icons/*.png` 五张图标各 150–260KB），`/joshbox/` 666KB（`joshbox/preview-main.jpg` 468KB + 图标 180KB）。两页已在 `scripts/perf-budgets.json` 标「存量超标: O-8」，只卡水位线（不许再变重），不卡标准。时间都在标准内。
+- **影响**：手机 4G 首屏多下 0.6MB；也违反「图片一律 WebP」规则。
+- **需要 Josh 决定**：无产品取舍，代理接着做——图标转 WebP 按显示尺寸出图（预计每张 <20KB）、预览图转 WebP ≤300KB，修完删掉两页的 `存量超标` 字段并 `--tighten`。
+
 ### ~~O-5~~ 使用分析页 /tj 上线前需要在 Cloudflare 设置两个环境变量（关闭于 2026-10-30）
 已在 2026-10-30 完成 Google OAuth 改造并部署。见 O-6。
 

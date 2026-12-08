@@ -51,3 +51,4 @@ npm run clean:temp   # 安全清理外置缓存过期项
 更新于 2026-11-24
 
 - 每晚速度体检（2026-12-04）：`scripts/speed-check.mjs`（公用 `~/bin/speed-lib.mjs`）由 `~/bin/speed-nightly.mjs` 每晚 02:30 调用，结果在 `docs/perf/nightly/`。
+- 发布前速度 / 版面门禁（2026-12-08）：`scripts/publish.mjs`（本机专用、不进库）在 rsync 出 stage 后跑 `scripts/perf-gate.mjs --web-dir=<stage>`（公用 `~/bin/perf-gate-lib.mjs`），超速或横向溢出就不发；上限在 `scripts/perf-budgets.json`，水位线只降不升，调高要有 JOSHUA 原话。首页和 `/joshbox/` 是存量超标（O-8）。
