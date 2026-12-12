@@ -5,6 +5,11 @@
 
 ## 待决
 
+### O-12 joshlabs.app 开着 Cloudflare 邮箱混淆，纯文本抓取看不到邮箱（2026-12-12 立）
+- **现状**：zone 的 Email Obfuscation 把页面里的邮箱改写成 `/cdn-cgi/l/email-protection#…` + `[email protected]`。浏览器里靠 JS 还原，点击正常（/teoread/ 联系节 390px 实测 `mailto:hello@joshlabs.app` 正常、无横向溢出）；但 curl、搜索引擎和 AI 爬虫拿到的源码里没有 `hello@joshlabs.app`。
+- **影响**：与准则 BB「公开内容 Open Web 全开放」不一致；HF / 魔搭 / GitHub 说明里写的邮箱在官网源码里搜不到。
+- **需要 Josh 决定**：是否关掉该 zone 的 Email Obfuscation（Cloudflare → Scrape Shield）。推荐关掉：邮箱本来就公开在 HF / GitHub，混淆挡不住垃圾邮件，反而挡了正常抓取。也可只对 /teoread/ 用 `<!--email_off-->` 包住。
+
 ### O-8 JoshBox 介绍页首屏超过客户页 500KB 标准（存量超标，2026-12-08 立；首页部分已于 2026-12-11 修好，见 D-10）
 - **现状**：2026-12-08 接入发布前速度 / 版面门禁（`scripts/perf-gate.mjs`，规范 `APP/skills/joshlabs-dev/references/perf-gate.md`）时实测：首页 `/` 首屏 1111KB（`assets/icons/*.png` 五张图标各 150–260KB），`/joshbox/` 666KB（`joshbox/preview-main.jpg` 468KB + 图标 180KB）。两页已在 `scripts/perf-budgets.json` 标「存量超标: O-8」，只卡水位线（不许再变重），不卡标准。时间都在标准内。
 - **影响**：手机 4G 首屏多下 0.6MB；也违反「图片一律 WebP」规则。
