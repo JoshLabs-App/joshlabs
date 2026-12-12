@@ -5,11 +5,6 @@
 
 ## 待决
 
-### O-11 /english/ 速度门禁不过，卡住整站发布（2026-12-11 立）
-- **现状**：首页改版（D-10，提交 ef606e2）发布时，`scripts/perf-gate.mjs` 首页通过（49KB），但 `/english/` 连续两次超速：电脑整页加载 1681ms、1444ms（上限 750），手机 1588ms（上限 1200）。本次提交对 `english/` 零改动；慢在它从 Google Fonts 拉的 3 套字体（Fraunces 66KB、IBM Plex Sans 40KB、JetBrains Mono 31KB）。
-- **影响**：门禁是整站一起量，`/english/` 不过，首页新版就发不上线。
-- **需要 Josh 决定什么**：推荐 A——授权改 `/english/`：字体改成自托管 WebFont 子集 + `font-display:swap`，或直接用系统字体，修好后整站一起发。B——按门禁流程放宽 `/english/` 的上限（要 JOSHUA 原话）。C——本次用 `PERF_GATE_SKIP` 跳过一次（这个开关规范上只给紧急修线上故障用，不推荐）。
-
 ### O-9 JoshBox 介绍页下载链接仍指向 0.3.0（2026-12-11 立）
 - **现状**：`joshbox/catalog.json` 的最新版本是 0.3.2，`joshbox/download/` 里也有 `JoshBox-0.3.2.dmg`；首页已改成直链 0.3.2，但 `/joshbox/` 介绍页的 macOS 下载按钮还是 `JoshBox-0.3.0.dmg`（首页改版这次按要求不动子站）。
 - **影响**：从介绍页下载的人拿到旧版，装好后要再自动更新一次。
@@ -24,6 +19,9 @@
 - **现状**：2026-12-08 接入发布前速度 / 版面门禁（`scripts/perf-gate.mjs`，规范 `APP/skills/joshlabs-dev/references/perf-gate.md`）时实测：首页 `/` 首屏 1111KB（`assets/icons/*.png` 五张图标各 150–260KB），`/joshbox/` 666KB（`joshbox/preview-main.jpg` 468KB + 图标 180KB）。两页已在 `scripts/perf-budgets.json` 标「存量超标: O-8」，只卡水位线（不许再变重），不卡标准。时间都在标准内。
 - **影响**：手机 4G 首屏多下 0.6MB；也违反「图片一律 WebP」规则。
 - **需要 Josh 决定**：无产品取舍，代理接着做——图标转 WebP 按显示尺寸出图（预计每张 <20KB）、预览图转 WebP ≤300KB，修完删掉两页的 `存量超标` 字段并 `--tighten`。
+
+### ~~O-11~~ /english/ 速度门禁不过，卡住整站发布（关闭于 2026-12-11）
+- 按协调方转达的 A：字体改自托管（见 D-11），门禁复测电脑整页加载 1444–1681ms → 246ms、手机 1588ms → 903ms，首屏 207KB（上限 230）。
 
 ### ~~O-5~~ 使用分析页 /tj 上线前需要在 Cloudflare 设置两个环境变量（关闭于 2026-10-30）
 已在 2026-10-30 完成 Google OAuth 改造并部署。见 O-6。

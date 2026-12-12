@@ -5,7 +5,7 @@
 
 ## 当前状态
 
-- 2026-12-11 官网首页改版上线（D-10）：白底极简 + JoshBox 主推卡 + App 图标网格，首页图标改 WebP，首屏从 1170KB 降到约 80KB；`--jb-*` 深色旗舰令牌与 `03b-home-flagship.css` 已删，圆角 / 字体 / 版心令牌并入 `assets/theme-palette.mjs`。只给首页用的原 PNG 图标移到 `~/素材备份待移/00JoshLabs/assets-icons-png-20261211/`。遗留 O-9（JoshBox 介绍页下载链还是 0.3.0）、O-10（软件源里好师傅 404）。
+- 2026-12-11 官网首页改版上线（D-10）：白底极简 + JoshBox 主推卡 + App 图标网格，首页图标改 WebP，首屏从 1170KB 降到约 80KB；`--jb-*` 深色旗舰令牌与 `03b-home-flagship.css` 已删，圆角 / 字体 / 版心令牌并入 `assets/theme-palette.mjs`。只给首页用的原 PNG 图标移到 `~/素材备份待移/00JoshLabs/assets-icons-png-20261211/`。`/english/` 字体改自托管（D-11），整站速度门禁全过。遗留 O-9（JoshBox 介绍页下载链还是 0.3.0）、O-10（软件源里好师傅 404）。
 - 2026-12-11 新增 `/teoread/` 潮读 TeoRead TTS 开源模型介绍页（试听 6 句中性样音，首页磁贴 + 说明卡），见 D-9；换样音只用中性句，重新转 64k m4a 放 `teoread/audio/`。
 - 2026-12-05 已接入边界门禁 `check-boundaries`（基线 0）与 `docs/OWNERSHIP.md`，见 D-8；动代码前先读 OWNERSHIP。
 

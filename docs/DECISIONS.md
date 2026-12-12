@@ -77,5 +77,10 @@
 - **为什么**：JOSHUA 要「清爽专业」，三份样稿里选 A，并指定产品「一个一个，像 App 一样排放」；首页原 1170KB 超客户页 500KB 标准（O-8）。
 - **日期**：2026-12-11
 
+### D-11 /english/ 字体改自托管，不再外链 Google Fonts（2026-12-11）
+- **决定了什么**：`english/index.html` 去掉 `fonts.googleapis.com` / `fonts.gstatic.com`，改用 `english/fonts/fonts.css` + 8 个 woff2（Fraunces、IBM Plex Sans、JetBrains Mono、Nunito 同款，latin 与 latin-ext 子集，`font-display: swap`）。不加 `<link rel="preload">`：门禁的本地服务器是 `no-store`，预加载的字体会被重复下载、重复计入首屏体积（实测 312KB 超 230 上限）；`fonts.css` 在 head 里加载，字体照样很早被发现。`english/audio/*.html` 几个子页仍外链 Google Fonts（不在门禁里），以后动它们时一并改。
+- **为什么**：O-11，外链字体让 `/english/` 超速卡住整站发布；JOSHUA 经协调方选 A「自托管同款字体子集，保持外观，不改系统字体，不用 PERF_GATE_SKIP」。
+- **日期**：2026-12-11
+
 ## 已作废
 

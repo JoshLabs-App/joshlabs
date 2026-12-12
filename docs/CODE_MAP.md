@@ -50,6 +50,7 @@
 | `english/css/02-lesson-ladder.css` | 02-lesson-ladder.css — 课文主视图、阶梯句与语法高亮标签 |
 | `english/css/03a-home-dashboard.css` | 03a-home-dashboard.css — 课程总览环形进度、九大模块卡与折叠清单 |
 | `english/css/03b-responsive-modal.css` | 03b-responsive-modal.css — 移动端抽屉适配与安装引导弹窗 |
+| `english/fonts/fonts.css` | english/fonts/fonts.css — 自托管 Google Fonts 同款字体（latin + latin-ext 子集，woff2，f |
 | `english/index.html` | HTML 页面：English +1 Course |
 | `english/js/01-state-markdown.js` | english/js/01-state-markdown.js — 课程状态存储、主题切换与轻量 Markdown 编译器 · `b64ToUtf8()` `saveProgress()` `saveView()` `applyTheme()` `escapeHtml()` `inlineMd()` `renderHeading()` `mdToHtml()` |
 | `english/js/02-views-app.js` | english/js/02-views-app.js — 侧边栏、总览仪表盘、课文详情与安装引导交互 · `renderNav()` `updateProgressBar()` `closeMobileSidebar()` `goHome()` `selectLesson()` `renderHome()` `renderLesson()` `renderMain()` |
