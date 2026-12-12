@@ -20,6 +20,7 @@ scripts/*
 # Tracked SEO & engineering governance scripts (zero secrets inside)
 !scripts/seo/
 !scripts/gen-code-map.mjs
+!scripts/publish.mjs
 !scripts/check-hardcoded-colors.mjs
 !scripts/legacy-color-budgets.json
 !scripts/check-file-sizes.mjs
