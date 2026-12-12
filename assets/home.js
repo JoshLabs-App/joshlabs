@@ -1,4 +1,4 @@
-/* assets/home.js — JoshLabs 门户首页双语切换、平台按钮优选与滚动显隐逻辑 */
+/* assets/home.js — JoshLabs 门户首页双语切换、平台下载按钮优选与顶栏滚动描边 */
 (function () {
   document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -7,8 +7,8 @@
     const macBtn = document.getElementById("jb-dl-mac");
     const winBtn = document.getElementById("jb-dl-win");
     if (macBtn && winBtn) {
-      macBtn.classList.remove("is-primary");
-      winBtn.classList.add("is-primary");
+      macBtn.classList.replace("btn--solid", "btn--outline");
+      winBtn.classList.replace("btn--outline", "btn--solid");
     }
   }
 
@@ -49,23 +49,4 @@
     current = current === "zh" ? "en" : "zh";
     applyLang(current);
   });
-
-  const notes = document.querySelectorAll(".note");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    notes.forEach((note) => note.classList.add("is-visible"));
-  } else {
-    const noteObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            noteObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
-    );
-    notes.forEach((note) => noteObserver.observe(note));
-  }
 })();

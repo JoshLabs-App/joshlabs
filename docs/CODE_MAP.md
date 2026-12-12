@@ -25,11 +25,10 @@
 | `assets/css/01a-base-topbar.css` | 01a-base-topbar.css — 基础排版、容器与顶栏导航 |
 | `assets/css/01b-catalog-cards.css` | 01b-catalog-cards.css — 目录卡片、状态徽章与页脚基础 |
 | `assets/css/02-detail-legal.css` | 02-detail-legal.css — 子产品详情页与隐私/条款页 |
-| `assets/css/03a-home-launcher.css` | 03a-home-launcher.css — 首页应用图标矩阵与双语说明列表 |
-| `assets/css/03b-home-flagship.css` | 03b-home-flagship.css — 首页 JoshBox 旗舰主推卡片与套件标签 |
+| `assets/css/03a-home-launcher.css` | 03a-home-launcher.css — 首页：白底极简 + JoshBox 主推卡 + 手机桌面式 App 图标网格（2026-12-11 样稿 |
 | `assets/css/04-product-landing.css` | 04-product-landing.css — 独立产品落地页、下载货架与商店徽章 |
 | `assets/css/05-shell-bar.css` | 静态模块 |
-| `assets/home.js` | assets/home.js — JoshLabs 门户首页双语切换、平台按钮优选与滚动显隐逻辑 |
+| `assets/home.js` | assets/home.js — JoshLabs 门户首页双语切换、平台下载按钮优选与顶栏滚动描边 |
 | `assets/site-shell-bar.js` | 静态模块 |
 | `assets/styles.css` | assets/styles.css — JoshLabs 全站样式薄入口（色彩总表令牌 + 分层模块） |
 | `assets/theme-palette.mjs` | 00JoshLabs 全站唯一系统配色总表（Single Source of Truth） · `LIGHT_THEME_TOKENS` `DARK_THEME_TOKENS` `renderTokensCss()` |

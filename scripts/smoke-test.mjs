@@ -12,13 +12,13 @@ const root = path.resolve(import.meta.dirname, '..');
 
 // 1. Verify protected working-tree assets & content remain intact
 assert.equal(
-  fs.existsSync(path.join(root, 'assets/icons/ai-insider-lab.png')),
+  fs.existsSync(path.join(root, 'assets/icons/ai-insider-lab.webp')),
   true,
-  'Protected asset assets/icons/ai-insider-lab.png must exist',
+  'Protected asset assets/icons/ai-insider-lab.webp must exist',
 );
 const homeHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 assert.match(homeHtml, /AI 内参实验室/, 'index.html must preserve AI 内参实验室');
-assert.match(homeHtml, /assets\/icons\/ai-insider-lab\.png/, 'index.html must reference ai-insider-lab.png');
+assert.match(homeHtml, /assets\/icons\/ai-insider-lab\.webp/, 'index.html must reference ai-insider-lab.webp');
 
 // 2. Verify all client JS & pure data files parse with zero syntax errors
 const jsTargets = [
@@ -110,7 +110,7 @@ try {
     '/assets/tokens.css',
     '/assets/home.js',
     '/assets/site-shell-bar.js',
-    '/assets/icons/ai-insider-lab.png',
+    '/assets/icons/ai-insider-lab.webp',
     '/english/',
     '/english/style.css',
     '/english/data/lessons-data.js',

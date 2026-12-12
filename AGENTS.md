@@ -89,18 +89,25 @@ node scripts/publish.mjs
 └── .github/workflows/deploy.yml
 ```
 
-### 首页 App 磁贴（`index.html`）
+### 首页结构（`index.html`，2026-12-11 改版，见 DECISIONS D-10）
 
-| data-app | 状态属性 | 链向 |
-|----------|----------|------|
-| askbible | live | 外链 `https://askbible.me` |
-| joshmoney | live | `/joshmoney/` |
-| cabinet-x | review | `/cabinet-x/` |
-| selah-my | review | `/selah-my/` |
-| tingdao（听到，原 My Class） | live | 外链 `https://td.askbible.me/`（2026-10-01 起，见 03MyClass DECISIONS D-28；旧域 `class.joshlabs.app` 同时可用） |
-| chadao（查到） | live | 外链下载页 `https://chadao-media.joshlabs.app/download.html` |
-| photo-porter | live | `/photo-porter/` |
-| teoread（潮读 TeoRead TTS，开源模型） | live | `/teoread/`（样音只许中性句，见 DECISIONS D-9） |
+白底极简：顶部标题 → JoshBox 主推卡（下载 macOS / Windows，直链最新包，不写版本号）→「全部产品」App 图标网格（圆角图标 + 一行名字，电脑 6 列 / 手机 4 列，样式在 `assets/css/03a-home-launcher.css`）。每款产品只出现一次；图标用 `assets/icons/*.webp`（192px）。
+
+| data-app | 链向 |
+|----------|------|
+| josh-load | `/josh-load/` |
+| photo-porter | `/photo-porter/` |
+| joshmoney | `/joshmoney/` |
+| cabinet-x | `/cabinet-x/` |
+| jietuyi | `/jietuyi/` |
+| ai-insider-lab | 外链 `https://ai.joshlabs.app/` |
+| durian-english | 外链 `https://durianenglish.joshlabs.app/` |
+| unlearn-english | 外链 `https://unlearn.joshlabs.app/` |
+| english | `/english/` |
+| selah-my | `/selah-my/` |
+| teoread | `/teoread/`（样音只许中性句，见 DECISIONS D-9） |
+
+加新产品：图标转 192px WebP 放 `assets/icons/`，在网格里加一个 `<li>`；JoshBox 换包时改主推卡里的 `.dmg` 链接。
 
 双语：元素上 `data-en` / `data-zh`，`localStorage` key `joshlabs-lang`。
 
