@@ -118,6 +118,22 @@
     "fcp": 550,
     "load": 550
    }
+  },
+  {
+   "dist": "web",
+   "path": "/teoread/",
+   "名": "潮读 TeoRead TTS 介绍页",
+   "类": "客户页",
+   "phone": {
+    "kb": 40,
+    "fcp": 1500,
+    "load": 1600
+   },
+   "desktop": {
+    "kb": 40,
+    "fcp": 650,
+    "load": 650
+   }
   }
  ],
  "放宽记录": []

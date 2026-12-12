@@ -88,6 +88,7 @@
 | `scripts/sync-theme-tokens.mjs` | 将唯一系统配色真源 `assets/theme-palette.mjs` 自动同步至 `assets/tokens.css`。 |
 | `selah-my/index.html` | HTML 页面：Selah.my — Quiet rest · JoshLabs |
 | `selah-my/privacy/index.html` | HTML 页面：Selah.my Privacy Policy · JoshLabs |
+| `teoread/index.html` | HTML 页面：潮读 TeoRead TTS — 潮州话语音合成开源模型 · JoshLabs |
 | `tj.html` | HTML 页面：使用分析 · JoshLabs |
 | `unlearn-english/a-decade-apart/auth.js` | 账号登录 + 云端存档同步。复用 JoshLabs 共享 Supabase 项目 |
 | `unlearn-english/a-decade-apart/content/chapter-index.js` | 章节索引：每章第一个场景的全局 sceneIndex，用来判断"要不要在这里插一张章节卡"。 |

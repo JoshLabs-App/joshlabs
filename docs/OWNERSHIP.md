@@ -7,7 +7,7 @@
 | 目录 / 文件 | 功能线 | 说明 |
 | :--- | :--- | :--- |
 | `index.html` · `assets/` | 门户首页与公共层 | 全站令牌 `assets/theme-palette.mjs` → `assets/tokens.css`（生成，不手改） |
-| `cabinet-x/` `jietuyi/` `josh-load/` `joshbox/` `joshmoney/` `photo-porter/` `selah-my/` | 各产品子站 | 落地页、隐私、条款；只引 `assets/` 公共层 |
+| `cabinet-x/` `jietuyi/` `josh-load/` `joshbox/` `joshmoney/` `photo-porter/` `selah-my/` `teoread/` | 各产品子站 | 落地页、隐私、条款；只引 `assets/` 公共层 |
 | `english/` | English +1 课程 | 自成一体，不引其它子产品 |
 | `unlearn-english/` | 十年之约剧情游戏 | `content/` 为数据（章节、词库、音频清单） |
 | `tj.html` · `assets/tj.js` · `functions/api/` | 统计后台 + Pages Functions | Worker 不引前端 |

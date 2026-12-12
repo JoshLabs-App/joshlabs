@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="TeoRead TTS">
+  <rect width="512" height="512" rx="112" fill="#121110"/>
+  <g fill="#ffffff">
+    <rect x="118" y="214" width="36" height="84" rx="18"/>
+    <rect x="182" y="164" width="36" height="184" rx="18"/>
+    <rect x="246" y="118" width="36" height="276" rx="18"/>
+    <rect x="310" y="180" width="36" height="152" rx="18"/>
+    <rect x="374" y="226" width="36" height="60" rx="18"/>
+  </g>
+</svg>

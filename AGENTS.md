@@ -100,6 +100,7 @@ node scripts/publish.mjs
 | tingdao（听到，原 My Class） | live | 外链 `https://td.askbible.me/`（2026-10-01 起，见 03MyClass DECISIONS D-28；旧域 `class.joshlabs.app` 同时可用） |
 | chadao（查到） | live | 外链下载页 `https://chadao-media.joshlabs.app/download.html` |
 | photo-porter | live | `/photo-porter/` |
+| teoread（潮读 TeoRead TTS，开源模型） | live | `/teoread/`（样音只许中性句，见 DECISIONS D-9） |
 
 双语：元素上 `data-en` / `data-zh`，`localStorage` key `joshlabs-lang`。
 

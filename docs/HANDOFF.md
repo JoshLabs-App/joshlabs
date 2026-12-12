@@ -5,6 +5,7 @@
 
 ## 当前状态
 
+- 2026-12-11 新增 `/teoread/` 潮读 TeoRead TTS 开源模型介绍页（试听 6 句中性样音，首页磁贴 + 说明卡），见 D-9；换样音只用中性句，重新转 64k m4a 放 `teoread/audio/`。
 - 2026-12-05 已接入边界门禁 `check-boundaries`（基线 0）与 `docs/OWNERSHIP.md`，见 D-8；动代码前先读 OWNERSHIP。
 
 已完成 `00JoshLabs` 全仓工程治理看齐、>800 行巨石文件无损拆解及阶段 3 反方审查独立实机验收 `PASS`（本地干净提交至 `HEAD`，未推送线上部署）：

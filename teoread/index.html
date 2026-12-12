@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>潮读 TeoRead TTS — 潮州话语音合成开源模型 · JoshLabs</title>
+    <meta
+      name="description"
+      content="潮读 TeoRead TTS：输入汉字，直接读成潮州话。本版为文读（读书音），照字一个一个念；可换参考录音切换男声、女声。v0.1 已在 Hugging Face、魔搭社区开源。"
+    />
+    <meta property="og:title" content="潮读 TeoRead TTS · 潮州话语音合成" />
+    <meta property="og:description" content="Open-source Teochew (Chaozhou) text-to-speech. Type Chinese characters, hear them read in Teochew." />
+    <meta property="og:image" content="https://joshlabs.app/assets/icons/joshlabs.png" />
+    <link rel="icon" href="/assets/icons/teoread.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/icons/joshlabs.png" sizes="512x512" />
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <link rel="canonical" href="https://joshlabs.app/teoread/" />
+  </head>
+  <body>
+    <header class="topbar" id="topbar">
+      <div class="shell topbar__inner">
+        <a class="brand" href="/">
+          <span class="brand__mark" aria-hidden="true">JL</span>
+          <span class="brand__name">Josh<span class="wordmark__labs">Labs</span></span>
+        </a>
+        <a class="topbar__contact" href="mailto:josh.zeng.ca@gmail.com">Contact</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="product-hero shell">
+        <a class="product-hero__back" href="/">← JoshLabs</a>
+        <div class="product-hero__identity">
+          <img class="product-hero__icon-lg" src="../assets/icons/teoread.svg" alt="潮读 TeoRead" width="76" height="76" />
+          <div class="product-hero__nameblock">
+            <p class="product-hero__eyebrow">Teochew TTS · 开源模型 · v0.1</p>
+            <h1 class="product-hero__name">潮读 TeoRead TTS</h1>
+          </div>
+        </div>
+        <p class="product-hero__headline">输入汉字，直接读成潮州话。</p>
+        <p class="product-hero__subline">
+          潮读 TeoRead 是一个潮州话语音合成模型。本版是文读（读书音）：照着书面文字，一个字一个字端正地念出来。给一段 5–10 秒的参考录音，就能换成那个声音来读，男声、女声都可以。
+          <br /><br />
+          TeoRead TTS turns Chinese text into Teochew (Chaozhou) speech. This first release reads in the literary register (文读) — character by character, the way written text is read aloud. Swap voices with a 5–10 second reference clip.
+        </p>
+        <div class="product-hero__dl">
+          <a class="btn btn--solid" href="https://huggingface.co/Joshlabsapp/TeoRead-TTS" target="_blank" rel="noopener noreferrer">
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Hugging Face
+          </a>
+          <a class="btn btn--outline" href="https://modelscope.cn/models/JoshLabs/TeoRead-TTS" target="_blank" rel="noopener noreferrer">
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            魔搭社区 ModelScope
+          </a>
+          <a class="btn btn--outline" href="https://github.com/JoshLabs-App/TeoRead" target="_blank" rel="noopener noreferrer">
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>
+            GitHub 代码
+          </a>
+        </div>
+        <p class="product-hero__note">模型权重在 Hugging Face 与魔搭社区；GitHub 放代码与说明，不含权重。</p>
+      </section>
+
+      <section class="shell" id="samples" aria-label="试听">
+        <div class="section-head">
+          <h2>试听 · Samples</h2>
+          <p>点播放即可，文字为输入原文</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card sample-card">
+            <p class="sample-card__voice">女声 · Female</p>
+            <p class="sample-card__text">今天天气很好，我们一起去吃饭吧。</p>
+            <audio controls preload="none" src="audio/f-daily.m4a"></audio>
+          </article>
+          <article class="feature-card sample-card">
+            <p class="sample-card__voice">男声 · Male</p>
+            <p class="sample-card__text">今天天气很好，我们一起去吃饭吧。</p>
+            <audio controls preload="none" src="audio/m-daily.m4a"></audio>
+          </article>
+          <article class="feature-card sample-card">
+            <p class="sample-card__voice">女声 · Female</p>
+            <p class="sample-card__text">今晚可能会落雨，出门记得带雨伞。</p>
+            <audio controls preload="none" src="audio/f-rain.m4a"></audio>
+          </article>
+          <article class="feature-card sample-card">
+            <p class="sample-card__voice">男声 · Male</p>
+            <p class="sample-card__text">下午三点开会，请大家准时到会议室。</p>
+            <audio controls preload="none" src="audio/m-meeting.m4a"></audio>
+          </article>
+          <article class="feature-card sample-card">
+            <p class="sample-card__voice">女声 · Female</p>
+            <p class="sample-card__text">各位好，欢迎来到我们的节目，请慢慢听。</p>
+            <audio controls preload="none" src="audio/f-welcome.m4a"></audio>
+          </article>
+          <article class="feature-card sample-card">
+            <p class="sample-card__voice">男声 · Male</p>
+            <p class="sample-card__text">早上好，今天也要好好照顾自己的身体。</p>
+            <audio controls preload="none" src="audio/m-morning.m4a"></audio>
+          </article>
+        </div>
+      </section>
+
+      <section class="beliefs shell" aria-label="为什么先做文读">
+        <p class="beliefs__label">为什么先做文读</p>
+        <div class="beliefs__grid">
+          <article class="belief-card">
+            <p class="belief-card__num">01</p>
+            <h2 class="belief-card__claim">同一个字，常有两种读法。</h2>
+            <p class="belief-card__body">
+              潮州话里，口语里说的是白读，照着书面文字念的是文读（读书音）。TeoRead 先从文读做起，日常口语版随后推出。
+            </p>
+          </article>
+          <article class="belief-card">
+            <p class="belief-card__num">02</p>
+            <h2 class="belief-card__claim">照字念，一字一音。</h2>
+            <p class="belief-card__body">
+              书面文字怎么写就怎么念，读音有规可循，适合朗读讲稿、通知、新闻稿这类正式文字。
+            </p>
+          </article>
+          <article class="belief-card">
+            <p class="belief-card__num">03</p>
+            <h2 class="belief-card__claim">统一标准，端正清楚。</h2>
+            <p class="belief-card__body">
+              以读书音为标准，不混口音、不混口语读法。文读是潮州话里最规范的一层，也是语音合成里最缺的一块，所以先把它做扎实。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="shell" aria-label="模型说明">
+        <div class="section-head">
+          <h2>模型 · Model</h2>
+          <p>v0.1 · Apache-2.0</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><h3>汉字直接输入</h3><p>输入普通汉字即可，不用先转拼音。</p></article>
+          <article class="feature-card"><h3>可换音色</h3><p>给一段 5–10 秒参考录音，就用那个声音读，男声、女声都行。</p></article>
+          <article class="feature-card"><h3>基座模型</h3><p>基于 CosyVoice3 0.5B 微调，沿用 CosyVoice 的推理代码。</p></article>
+          <article class="feature-card"><h3>本机就能跑</h3><p>支持 CUDA、Apple Silicon（MPS）和 CPU。</p></article>
+        </div>
+      </section>
+
+      <section class="shell" aria-label="使用方法">
+        <div class="section-head">
+          <h2>使用 · Usage</h2>
+          <p>详见 GitHub 说明</p>
+        </div>
+        <pre class="code-block"><code>git clone --recursive https://github.com/FunAudioLLM/CosyVoice
+pip install -r CosyVoice/requirements.txt huggingface_hub
+python infer.py "今天天气很好，我们一起去吃饭吧。" out.wav</code></pre>
+        <p class="product-hero__note">换音色：第三个参数给一段参考录音，例如 <code>prompts/male.wav</code>。</p>
+      </section>
+
+      <section class="shell" aria-label="路线图">
+        <div class="section-head">
+          <h2>路线图 · Roadmap</h2>
+          <p>TeoRead 系列</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><h3>1. 读音更准</h3><p>字典加大模型前端，校正多音字、数字与日期读法，并做拼音纠错。</p></article>
+          <article class="feature-card"><h3>2. 更多声音</h3><p>提供更多可选的男声、女声。</p></article>
+          <article class="feature-card"><h3>3. 日常版</h3><p>加入日常口语（白读）读法，可与文读切换。</p></article>
+          <article class="feature-card"><h3>4. 长篇朗读</h3><p>用于长篇朗读与讲演配音。</p></article>
+        </div>
+      </section>
+
+      <section class="shell principles" aria-label="Notes">
+        <article class="principle">
+          <h3>局限</h3>
+          <p>本版按文读念，日常口语、俗语也会读成文读；多音字按上下文判断，个别仍会读错。</p>
+        </article>
+        <article class="principle">
+          <h3>许可</h3>
+          <p>Apache-2.0。基座模型 Fun-CosyVoice3-0.5B（Apache-2.0）。</p>
+        </article>
+        <article class="principle">
+          <h3>Josh<span class="wordmark__labs">Labs</span></h3>
+          <p>Independent app studio by Joshua Zeng, Canada.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="shell site-footer">
+      <p><a href="mailto:josh.zeng.ca@gmail.com">josh.zeng.ca@gmail.com</a></p>
+      <p>© <span id="year"></span> Joshua Zeng · <a href="/">Josh<span class="wordmark__labs">Labs</span></a></p>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+      const topbar = document.getElementById("topbar");
+      const toggleTopbar = () => topbar.classList.toggle("is-scrolled", window.scrollY > 8);
+      toggleTopbar();
+      window.addEventListener("scroll", toggleTopbar, { passive: true });
+      // 同一时间只播一句
+      document.addEventListener("play", (e) => {
+        document.querySelectorAll("audio").forEach((a) => { if (a !== e.target) a.pause(); });
+      }, true);
+    </script>
+</body>
+</html>

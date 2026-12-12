@@ -14,7 +14,8 @@
     "joshbox",
     "joshmoney",
     "photo-porter",
-    "selah-my"
+    "selah-my",
+    "teoread"
   ],
   "skip": "(^|/)(node_modules|tmp|\\.worktrees|audio|images)(/|$)|^unlearn-english/a-decade-apart/content/(dictionary|audio-manifest|word-audio-manifest)\\.js$|^english/data/lessons-data\\.js$|^assets/tokens\\.css$|^scripts/(publish\\.mjs|porkbun_dns_setup\\.py)$",
   "ext": "\\.(mjs|js|css|html)$",
