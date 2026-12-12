@@ -5,20 +5,16 @@
 
 ## 待决
 
-### O-9 JoshBox 介绍页下载链接仍指向 0.3.0（2026-12-11 立）
-- **现状**：`joshbox/catalog.json` 的最新版本是 0.3.2，`joshbox/download/` 里也有 `JoshBox-0.3.2.dmg`；首页已改成直链 0.3.2，但 `/joshbox/` 介绍页的 macOS 下载按钮还是 `JoshBox-0.3.0.dmg`（首页改版这次按要求不动子站）。
-- **影响**：从介绍页下载的人拿到旧版，装好后要再自动更新一次。
-- **需要 Josh 决定什么**：无产品取舍，推荐下次动 `/joshbox/` 时把链接改成 0.3.2（或改成不带版本号的固定文件名，以后换包不用改页面），顺手清掉 `download/` 里的 0.2.0 / 0.3.0 / 0.3.1 旧包。
-
-### O-10 JoshBox 软件源里好师傅链接 404（2026-12-11 立）
-- **现状**：`joshbox/apps-mac.json` 的 `jl-goodpro` 还指向 `https://goodpro-alpha.vercel.app`，现在返回 404；D-6 已决定好师傅入口下线，首页这次已去掉。
-- **影响**：JoshBox 里点好师傅会打开 404 页。
-- **需要 Josh 决定什么**：推荐从 `apps-mac.json` 删掉这一条（等好师傅正式上线再加回来）。
-
 ### O-8 JoshBox 介绍页首屏超过客户页 500KB 标准（存量超标，2026-12-08 立；首页部分已于 2026-12-11 修好，见 D-10）
 - **现状**：2026-12-08 接入发布前速度 / 版面门禁（`scripts/perf-gate.mjs`，规范 `APP/skills/joshlabs-dev/references/perf-gate.md`）时实测：首页 `/` 首屏 1111KB（`assets/icons/*.png` 五张图标各 150–260KB），`/joshbox/` 666KB（`joshbox/preview-main.jpg` 468KB + 图标 180KB）。两页已在 `scripts/perf-budgets.json` 标「存量超标: O-8」，只卡水位线（不许再变重），不卡标准。时间都在标准内。
 - **影响**：手机 4G 首屏多下 0.6MB；也违反「图片一律 WebP」规则。
 - **需要 Josh 决定**：无产品取舍，代理接着做——图标转 WebP 按显示尺寸出图（预计每张 <20KB）、预览图转 WebP ≤300KB，修完删掉两页的 `存量超标` 字段并 `--tighten`。
+
+### ~~O-9~~ JoshBox 介绍页下载链接仍指向 0.3.0（关闭于 2026-12-11）
+- JoshBox 0.3.3 发布时把 `/joshbox/` 介绍页和首页的 macOS 下载链接都改成 `JoshBox-0.3.3.dmg`。`download/` 里的 0.2.0 / 0.3.0 / 0.3.1 / 0.3.2 旧包仍保留（删不删由 JOSHUA 定）。
+
+### ~~O-10~~ JoshBox 软件源里好师傅链接 404（关闭于 2026-12-11）
+- JoshBox D-304 把好师傅标为下架（retired），0.3.3 发布后 `catalog.json` / `apps-mac.json` / `apps-win.json` 都不再含好师傅。
 
 ### ~~O-11~~ /english/ 速度门禁不过，卡住整站发布（关闭于 2026-12-11）
 - 按协调方转达的 A：字体改自托管（见 D-11），门禁复测电脑整页加载 1444–1681ms → 246ms、手机 1588ms → 903ms，首屏 207KB（上限 230）。

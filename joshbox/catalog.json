@@ -1,16 +1,16 @@
 {
   "schemaVersion": 2,
   "name": "JoshBox 官方精选目录",
-  "updatedAt": "2026-12-02T01:40:29Z",
+  "updatedAt": "2026-12-12T03:26:18Z",
   "publicKey": "0d50029e1d2654f2fd1d254fe0369be3631a43a3ffef9550698a285e6b01d794",
-  "signature": "b17361f0f090df3dc3b712bcc4c7a9f0c460e7dff22d6dd1e8af378ac76521ee9949eb8406d1ebd22abba92cca8e91422cece9028e7f76c8a91a0763555e9f06",
+  "signature": "1c4b6814e339dfd73ad4342ba29b1076ec6810a386012aa17097858cd84fde5e3a974a522a052d4aabbf21cf92e7847553d8223bbe263c6e661fe6b234717a08",
   "latestHost": {
-    "version": "0.3.2",
-    "macDownloadURL": "https://joshlabs.app/joshbox/download/JoshBox-0.3.2.dmg",
+    "version": "0.3.3",
+    "macDownloadURL": "https://joshlabs.app/joshbox/download/JoshBox-0.3.3.dmg",
     "winDownloadURL": "https://joshlabs.app/joshbox/download/JoshBox-Windows.exe",
     "macAppZipURL": "https://joshlabs.app/joshbox/download/JoshBox-macOS.app.zip",
-    "macSha256": "3f1b1a0a4583332f6464fc8f8661df0a71867e9ff5b2beafa74a2b31219c6660",
-    "winSha256": "f60e463af7e56855fb0c2279737de4c0c6bda7b397f73002b7a0de96dad84fd3"
+    "macSha256": "3a143bcff9d70d246de84ebf1776841283837883198a536364adbc2e02c40654",
+    "winSha256": "e889b3683c7fe08c5a763e57dc2fa84db1ece7244f2f9bdd02c7cb9cb607fbc6"
   },
   "tools": [
     {
@@ -23,13 +23,14 @@
       "runtime": "builtin",
       "icon": "trash.slash",
       "version": "1.1.0",
-      "sizeBytes": 4125,
+      "sizeBytes": 4706,
       "downloadURL": "https://joshlabs.app/joshbox/packages/build-cleaner-1.1.0.zip",
-      "sha256": "181a795e568c7ae691d75fe3e385274b949964c674073bd32cf9cdd76e79d99f",
+      "sha256": "3258f48ad2f1e0d05c3e163735e96d59b7586734e9dc50076b0cd333aaf66a03",
       "source": "official",
       "homepage": null,
       "minMacOS": "14.0",
-      "appBundleName": null
+      "appBundleName": null,
+      "audience": "owner"
     },
     {
       "id": "cabinet-x",
@@ -41,9 +42,9 @@
       "runtime": "link",
       "icon": "house.and.flag.fill",
       "version": "1.1.0",
-      "sizeBytes": 3809,
+      "sizeBytes": 3821,
       "downloadURL": "https://joshlabs.app/joshbox/packages/cabinet-x-1.1.0.zip",
-      "sha256": "d33d469a3db133d396b871c446f4cb88390c4b8641abcd6c317e985ed68db8cd",
+      "sha256": "f6088c77ab57fbff445eecf7a3227bbf5077ec68c75b8378c602acf46f6bdf04",
       "source": "official",
       "homepage": "https://cabinetx.app/",
       "minMacOS": "14.0",
@@ -96,13 +97,14 @@
       "runtime": "builtin",
       "icon": "internaldrive",
       "version": "1.1.0",
-      "sizeBytes": 11338,
+      "sizeBytes": 11347,
       "downloadURL": "https://joshlabs.app/joshbox/packages/disk-cleaner-1.1.0.zip",
-      "sha256": "f82e4b327315f00c1024ea729c80d71e8ca530b6f3c26f6be608b97437071cfa",
+      "sha256": "e97ae710b861050a50cb28caf9a0be6190550b4883cab1c504103a095a7f9e10",
       "source": "official",
       "homepage": null,
       "minMacOS": "14.0",
-      "appBundleName": null
+      "appBundleName": null,
+      "audience": "owner"
     },
     {
       "id": "durian-english",
@@ -114,9 +116,9 @@
       "runtime": "link",
       "icon": "waveform.and.mic",
       "version": "1.1.0",
-      "sizeBytes": 3724,
+      "sizeBytes": 3737,
       "downloadURL": "https://joshlabs.app/joshbox/packages/durian-english-1.1.0.zip",
-      "sha256": "330744bb7e360cce1827a890e26138b0d620f10dd512f1a3017bbb551589b518",
+      "sha256": "06fe431800a5b2326a50fd01b5fef63ff94c52b17adadc8288edf473c950f4f3",
       "source": "official",
       "homepage": "https://durianenglish.joshlabs.app/",
       "minMacOS": "14.0",
@@ -150,46 +152,6 @@
       ]
     },
     {
-      "id": "goodpro",
-      "name": "好师傅 GoodPro",
-      "summary": "多伦多本地维修安装师傅对接平台：发布需求、师傅报价、透明选定",
-      "description": "多伦多地区本地靠谱师傅快速对接：拍照发布需求，系统精准推送给对应工种师傅，师傅在线报价后由你自主选定。",
-      "category": "商业与效率",
-      "kind": "web",
-      "runtime": "link",
-      "icon": "wrench.and.screwdriver.fill",
-      "version": "1.1.0",
-      "sizeBytes": 3571,
-      "downloadURL": "https://joshlabs.app/joshbox/packages/goodpro-1.1.0.zip",
-      "sha256": "1075f18f267901766f91fd2a55a982b1467378e87f9114b0220d702d772f7c77",
-      "source": "official",
-      "homepage": "https://goodpro-alpha.vercel.app",
-      "minMacOS": "14.0",
-      "appBundleName": null,
-      "eyebrow": "本地生活服务对接 · Web App",
-      "links": [
-        {
-          "label": "打开好师傅网页版",
-          "url": "https://goodpro-alpha.vercel.app",
-          "primary": true
-        }
-      ],
-      "highlights": [
-        {
-          "title": "极速发布需求",
-          "detail": "支持图文描述水电、木工、安装、维修等各类居家与商业需求。"
-        },
-        {
-          "title": "认证师傅透明报价",
-          "detail": "系统自动匹配对应技能师傅响应报价，省去盲目打电话询价。"
-        },
-        {
-          "title": "桌面与手机即点即用",
-          "detail": "纯轻量 Web 应用，无需安装臃肿客户端。"
-        }
-      ]
-    },
-    {
       "id": "jietuyi",
       "name": "截图译",
       "summary": "截一张图即刻中英双语对照，点任意单词查释义、听发音并自动存入生词本",
@@ -199,9 +161,9 @@
       "runtime": "link",
       "icon": "text.viewfinder",
       "version": "1.1.0",
-      "sizeBytes": 3743,
+      "sizeBytes": 3755,
       "downloadURL": "https://joshlabs.app/joshbox/packages/jietuyi-1.1.0.zip",
-      "sha256": "6e2a2a0ebf6d0a378f9afa34da6416693fd21def1d9c9ba632f5370b90d5893e",
+      "sha256": "4bed051cc118c6b7be862d71eaeba4ff718a625369272b2646712df173ba9786",
       "source": "official",
       "homepage": "https://joshlabs.app/jietuyi/",
       "minMacOS": "14.0",
@@ -249,9 +211,9 @@
       "runtime": "link",
       "icon": "dollarsign.circle.fill",
       "version": "1.1.0",
-      "sizeBytes": 3767,
+      "sizeBytes": 3779,
       "downloadURL": "https://joshlabs.app/joshbox/packages/joshmoney-1.1.0.zip",
-      "sha256": "cb5d0f0a17eea80b194a55cb2016bb0a9a64e1153df81893b5d27571b558beb0",
+      "sha256": "cbec33b8af9050358c1aa579723ab5f362738e4797a47bab9e1d37d36640c18f",
       "source": "official",
       "homepage": "https://joshlabs.app/joshmoney/",
       "minMacOS": "14.0",
@@ -299,9 +261,9 @@
       "runtime": "builtin",
       "icon": "laptopcomputer.and.arrow.down",
       "version": "1.1.0",
-      "sizeBytes": 2033,
+      "sizeBytes": 2043,
       "downloadURL": "https://joshlabs.app/joshbox/packages/keep-awake-1.1.0.zip",
-      "sha256": "ca8d812a967d6e57ad0ebc53402b9c28eb8d83324251b28892fda3111a121696",
+      "sha256": "e52494026ae5338dd03f13915122e60120d3f7cd264981954ac40edaa70c427b",
       "source": "official",
       "homepage": null,
       "minMacOS": "14.0",
@@ -317,13 +279,14 @@
       "runtime": "app",
       "icon": "chart.bar.xaxis",
       "version": "1.0.0",
-      "sizeBytes": 151270,
+      "sizeBytes": 151269,
       "downloadURL": "https://joshlabs.app/joshbox/packages/omb-usage-monitor-1.0.0.zip",
-      "sha256": "e11ad40662df9243a1d6344ea5f5495fe32f08610757799911c8ef0d47e88ea5",
+      "sha256": "c768fc386dba074b908c94ee12b6ee9f631c1ed8f73a165d00a5b0c4b58bce69",
       "source": "official",
       "homepage": null,
       "minMacOS": "14.0",
-      "appBundleName": "JOSH群聊消耗监控.app"
+      "appBundleName": "JOSH群聊消耗监控.app",
+      "audience": "owner"
     },
     {
       "id": "photoporter",
@@ -353,9 +316,9 @@
       "runtime": "native",
       "icon": "leaf.fill",
       "version": "1.1.0",
-      "sizeBytes": 4450,
+      "sizeBytes": 4464,
       "downloadURL": "https://joshlabs.app/joshbox/packages/selah-1.1.0.zip",
-      "sha256": "c8d3f037f2f0c9aeee4ea31f73573ef3de2a46a6a5a320679c40890c7295deef",
+      "sha256": "bbbbec6a6ee85b269e20997e48ddac47ee3efa7932c9d7d99b31a36261d5de4e",
       "source": "official",
       "homepage": "https://joshlabs.app/selah-my/",
       "minMacOS": "14.0",
@@ -416,9 +379,9 @@
       "runtime": "link",
       "icon": "gamecontroller.fill",
       "version": "1.1.0",
-      "sizeBytes": 3773,
+      "sizeBytes": 3785,
       "downloadURL": "https://joshlabs.app/joshbox/packages/unlearn-english-1.1.0.zip",
-      "sha256": "28df3bfaf35d0cdf37ea12dbb709529602810efdf56c6ccba5409a5a0423734f",
+      "sha256": "03c0a54079eb6f69fe2244ded927aab562c87b2b7e5c8d0cd3c0509b679c0f7c",
       "source": "official",
       "homepage": "https://unlearn-eng.pages.dev/",
       "minMacOS": "14.0",

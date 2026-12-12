@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "platform": "windows",
-  "updatedAt": "2026-11-20",
+  "updatedAt": "2026-12-11",
   "apps": [
     {
       "id": "jl-photoporter",
@@ -51,13 +51,6 @@
       "category": "JoshLabs 自研全家桶",
       "summary": "离线自然声景、环境白噪音与温和休息计时，零推送打扰",
       "downloadUrl": "https://joshlabs.app/selah-my/"
-    },
-    {
-      "id": "jl-goodpro",
-      "name": "好师傅 GoodPro",
-      "category": "JoshLabs 自研全家桶",
-      "summary": "多伦多本地维修安装师傅对接平台：发布需求、透明比价选定",
-      "downloadUrl": "https://goodpro-alpha.vercel.app"
     },
     {
       "id": "chatgpt",
@@ -305,7 +298,7 @@
       "category": "影音与设计",
       "summary": "Windows 口碑第一的万能本地高清播放器，解码流畅",
       "wingetId": "Daum.PotPlayer",
-      "downloadUrl": "https://potplayer.daum.net/"
+      "downloadUrl": "https://potplayer.tv/"
     },
     {
       "id": "jianying",
