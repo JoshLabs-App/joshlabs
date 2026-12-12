@@ -64,6 +64,7 @@
 | `jietuyi/privacy/index.html` | HTML 页面：截图译 隐私政策 Privacy Policy · JoshLabs |
 | `josh-load/index.html` | HTML 页面：JOSH本机资源负载 — Mac 实时硬件大屏与全球网络管控 · JoshLabs |
 | `josh-load/privacy/index.html` | HTML 页面：JOSH本机资源负载 隐私政策 Privacy Policy · JoshLabs |
+| `joshbox/download/404.html` | HTML 页面：安装包不存在 · JoshBox |
 | `joshbox/index.html` | HTML 页面：JoshBox — 一站式极轻启动器与模块化工具箱 · JoshLabs |
 | `joshbox/privacy/index.html` | HTML 页面：JoshBox 隐私政策 · JoshLabs |
 | `joshmoney/index.html` | HTML 页面：JoshMoney — Free Bookkeeping for the Self-Employed · JoshLabs |
